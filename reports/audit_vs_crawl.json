@@ -1,0 +1,64 @@
+{
+ "crawl_rows": 242,
+ "big_rows": 6937,
+ "areas": [
+  {
+   "area": "Sheikh Zayed",
+   "crawl_n": 106,
+   "crawl_median_ppm2": 36000,
+   "big_n": 658,
+   "big_median_ppm2": 60987,
+   "difference_pct": 69.4
+  },
+  {
+   "area": "6th of October",
+   "crawl_n": 61,
+   "crawl_median_ppm2": 37079,
+   "big_n": 518,
+   "big_median_ppm2": 46419,
+   "difference_pct": 25.2
+  },
+  {
+   "area": "New Cairo",
+   "crawl_n": 33,
+   "crawl_median_ppm2": 57143,
+   "big_n": 2100,
+   "big_median_ppm2": 58494,
+   "difference_pct": 2.4
+  },
+  {
+   "area": "Heliopolis",
+   "crawl_n": 17,
+   "crawl_median_ppm2": 40134,
+   "big_n": 25,
+   "big_median_ppm2": 40714,
+   "difference_pct": 1.4
+  },
+  {
+   "area": "Nasr City",
+   "crawl_n": 8,
+   "crawl_median_ppm2": 34333,
+   "big_n": 21,
+   "big_median_ppm2": 23125,
+   "difference_pct": -32.6
+  },
+  {
+   "area": "El Shorouk",
+   "crawl_n": 5,
+   "crawl_median_ppm2": 31250,
+   "big_n": 138,
+   "big_median_ppm2": 42164,
+   "difference_pct": 34.9
+  },
+  {
+   "area": "Zamalek",
+   "crawl_n": 1,
+   "crawl_median_ppm2": 41284,
+   "big_n": 2,
+   "big_median_ppm2": 94183,
+   "difference_pct": 128.1
+  }
+ ],
+ "crawl_median_ppm2": 36697,
+ "big_median_ppm2": 49383
+}

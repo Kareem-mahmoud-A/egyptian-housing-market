@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسعار شقق القاهرة الكبرى - تحليل سوق ديسمبر 2026</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1d2a24; --muted:#6b7770; --line:#e2ded4;
+    --accent:#2f6f4e; --accent2:#b0763a; --accent3:#3c6e9a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,sans-serif;line-height:1.55}
+  header{padding:26px 18px 10px;max-width:1180px;margin:0 auto}
+  h1{font-size:clamp(20px,3.4vw,30px);margin:0 0 6px;font-weight:700}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  main{max-width:1180px;margin:0 auto;padding:12px 18px 40px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .lbl{font-size:12.5px;color:var(--muted)}
+  .kpi .val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+  .kpi .val small{font-size:12px;font-weight:400;color:var(--muted)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .panel h2{font-size:16px;margin:0 0 4px}
+  .panel .hint{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+  .filters{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:760px){.filters{grid-template-columns:1.4fr 1fr 1fr}}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--line);background:#fbfaf6;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;user-select:none}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  label.field{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  input[type=range]{width:100%;accent-color:var(--accent)}
+  .rowval{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+  .grid2{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+  .chartbox{position:relative;height:300px}
+  .chartbox.tall{height:340px}
+  .est{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:760px){.est{grid-template-columns:1fr 1fr 1fr auto;align-items:end}}
+  select,input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
+      background:#fbfaf6;font:inherit;font-size:14px;color:var(--ink)}
+  .out{background:#f0f6f2;border:1px solid #cfe3d7;border-radius:12px;padding:14px 16px;margin-top:14px}
+  .out .big{font-size:26px;font-weight:700;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .out .band{font-size:15px;color:#3d5a49;direction:ltr;text-align:right}
+  .out .err{font-size:12.5px;color:var(--muted);margin-top:6px}
+  footer{max-width:1180px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent)}
+  .tag{display:inline-block;font-size:11.5px;background:#eef2ee;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:#42564b}
+  .note{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>سوق شقق القاهرة الكبرى: أسعار الطلب في ديسمبر 2026</h1>
+  <p class="sub">تحليل <span id="nTotal">0</span> شقة معروضة للبيع في القاهرة والجيزة والقليوبية، من بيانات Property Finder مصر (مارس 2026) عبر Kaggle، ترخيص CC BY-NC-SA 4.0.</p>
+</header>
+
+<main>
+  <section class="kpis" aria-label="المؤشرات">
+    <div class="kpi"><div class="lbl">عدد الشقق بعد الفلاتر</div><div class="val" id="kN">-</div></div>
+    <div class="kpi"><div class="lbl">وسيط سعر الشقة</div><div class="val" id="kPrice">-</div></div>
+    <div class="kpi"><div class="lbl">وسيط سعر المتر</div><div class="val" id="kPpm2">-</div></div>
+    <div class="kpi"><div class="lbl">وسيط المساحة</div><div class="val" id="kSize">-</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>الفلاتر</h2>
+    <p class="hint">اختار المناطق والمساحة والسعر وعدد الغرف. كل الأرقام والرسوم تتغير معاك.</p>
+    <div class="filters">
+      <div>
+        <label class="field">المنطقة</label>
+        <div class="chips" id="areaChips"></div>
+      </div>
+      <div>
+        <label class="field">المساحة (متر مربع)</label>
+        <input type="range" id="sizeMin" min="25" max="800" step="5" value="25">
+        <input type="range" id="sizeMax" min="25" max="800" step="5" value="800">
+        <div class="rowval"><span id="sizeLabel">25 - 800</span> م²</div>
+      </div>
+      <div>
+        <label class="field">السعر (مليون جنيه)</label>
+        <input type="range" id="priceMax" min="1" max="60" step="0.5" value="60">
+        <div class="rowval">حتى <span id="priceLabel">60</span> مليون</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>وسيط سعر المتر لكل منطقة</h2>
+      <p class="hint">المناطق اللي فيها 3 شقق أو أكثر بعد الفلترة.</p>
+      <div class="chartbox tall"><canvas id="cArea"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>السعر مع المساحة</h2>
+      <p class="hint">كل نقطة شقة. الخط = اتجاه عام، مش تنبؤ.</p>
+      <div class="chartbox tall"><canvas id="cScatter"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>توزيع سعر المتر</h2>
+      <p class="hint">كل عمود = مدى سعري، وارتفاعه عدد الشقق.</p>
+      <div class="chartbox"><canvas id="cHist"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>داخل كمبوند مقابل شقة مستقلة</h2>
+      <p class="hint">وسيط سعر المتر في الحالتين.</p>
+      <div class="chartbox"><canvas id="cComp"></canvas></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>تقدير سعر شقة</h2>
+    <p class="hint">النموذج بيدّي سعر المتر المتوقع، وبعدها نضربه في المساحة. النطاق مبني على خطأ النموذج الحقيقي على بيانات ما شافهاش.</p>
+    <div class="est">
+      <div>
+        <label class="field" for="estArea">المنطقة</label>
+        <select id="estArea"></select>
+      </div>
+      <div>
+        <label class="field" for="estSize">المساحة (م²)</label>
+        <input type="number" id="estSize" min="30" max="800" step="5" value="150">
+      </div>
+      <div>
+        <label class="field" for="estBeds">غرف النوم</label>
+        <select id="estBeds">
+          <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="estComp">داخل كمبوند</label>
+        <select id="estComp"><option value="0">لأ</option><option value="1">أيوه</option></select>
+      </div>
+    </div>
+    <div class="out">
+      <div class="lbl note">السعر المتوقع</div>
+      <div class="big" id="estPrice">-</div>
+      <div class="band" id="estBand">-</div>
+      <div class="err" id="estErr">-</div>
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="tag">المصدر</span> remax.com.eg - إعلانات معروضة للبيع، تم جمعها 22 ديسمبر 2026 باحترام robots.txt وبدون حسابات.</p>
+    <p>الأسعار أسعار طلب مش أسعار بيع فعلي. العينة 223 شقة من 11 مكتب، فالأرقام وصف للعينة دي مش للسوق كله. التفاصيل والكود في الريبو.</p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script>
+const D = window.DATA;
+const L = D.listings;
+const fmt = n => n.toLocaleString('en-US');
+const mln = n => (n/1e6).toFixed(n >= 1e7 ? 1 : 2) + 'M';
+
+document.getElementById('nTotal').textContent = fmt(L.length);
+
+const allAreas = [...new Set(L.map(x => x.a))];
+const counts = {};
+L.forEach(x => { counts[x.a] = (counts[x.a] || 0) + 1; });
+const areas = allAreas.slice().sort((a, b) => (counts[b] - counts[a]) || a.localeCompare(b)).slice(0, 14);
+const selected = new Set(allAreas);
+const chips = document.getElementById('areaChips');
+const resetBtn = document.createElement('button');
+resetBtn.className = 'chip'; resetBtn.type = 'button';
+resetBtn.textContent = 'كل المناطق (' + allAreas.length + ')';
+resetBtn.onclick = () => {
+  allAreas.forEach(a => selected.add(a));
+  [...chips.querySelectorAll('button.chip')].forEach(b => { if (b !== resetBtn) b.setAttribute('aria-pressed', 'true'); });
+  render();
+};
+chips.appendChild(resetBtn);
+areas.forEach(a => {
+  const b = document.createElement('button');
+  b.className = 'chip'; b.type = 'button'; b.textContent = a + ' (' + counts[a] + ')';
+  b.setAttribute('aria-pressed','true');
+  b.onclick = () => {
+    if (selected.has(a)) { selected.delete(a); b.setAttribute('aria-pressed','false'); }
+    else { selected.add(a); b.setAttribute('aria-pressed','true'); }
+    render();
+  };
+  chips.appendChild(b);
+});
+
+// set slider bounds from the data so nothing is filtered out by default
+(function(){
+  const maxSize = Math.ceil(Math.max(...L.map(x => x.s)) / 10) * 10;
+  const maxPriceM = Math.ceil(Math.max(...L.map(x => x.p)) / 1e6);
+  const sMax = document.getElementById('sizeMax'), sMin = document.getElementById('sizeMin');
+  sMax.max = maxSize; sMax.value = maxSize;
+  sMin.max = maxSize;
+  const pMax = document.getElementById('priceMax');
+  pMax.max = maxPriceM; pMax.value = maxPriceM;
+})();
+
+const sizeMin = document.getElementById('sizeMin');
+const sizeMax = document.getElementById('sizeMax');
+const priceMax = document.getElementById('priceMax');
+[sizeMin, sizeMax, priceMax].forEach(el => el.addEventListener('input', render));
+
+function filtered(){
+  const lo = +sizeMin.value, hi = +sizeMax.value, pmax = +priceMax.value * 1e6;
+  if (lo > hi) return [];
+  return L.filter(x => selected.has(x.a) && x.s >= lo && x.s <= hi && x.p <= pmax);
+}
+const median = xs => {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a,b)=>a-b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m-1]+s[m])/2;
+};
+
+const css = getComputedStyle(document.documentElement);
+const C1 = css.getPropertyValue('--accent').trim();
+const C2 = css.getPropertyValue('--accent2').trim();
+const C3 = css.getPropertyValue('--accent3').trim();
+
+Chart.defaults.font.family = '"Segoe UI","Noto Kufi Arabic",Tahoma,sans-serif';
+Chart.defaults.color = '#4a5750';
+
+const optBase = {responsive:true, maintainAspectRatio:false,
+  plugins:{legend:{display:false}, tooltip:{rtl:true, textDirection:'rtl'}},
+  scales:{x:{grid:{display:false}}, y:{grid:{color:'#ece8df'}}}};
+
+const chArea = new Chart(document.getElementById('cArea'), {
+  type:'bar',
+  data:{labels:[], datasets:[{data:[], backgroundColor:C1, borderRadius:4}]},
+  options:{...optBase, indexAxis:'y', plugins:{...optBase.plugins,
+    tooltip:{callbacks:{label:c => fmt(c.parsed.x) + ' جنيه/م²'}}}}
+});
+
+const chScatter = new Chart(document.getElementById('cScatter'), {
+  type:'scatter',
+  data:{datasets:[
+    {label:'شقق', data:[], backgroundColor:'rgba(60,110,154,.45)', pointRadius:3},
+    {label:'اتجاه', data:[], type:'line', borderColor:C2, pointRadius:0, borderWidth:2, fill:false}
+  ]},
+  options:{...optBase, plugins:{legend:{display:false}, tooltip:{callbacks:{
+      label:c => c.datasetIndex === 0 ? `${c.parsed.x} م² - ${mln(c.parsed.y)} جنيه` : ''}}},
+    scales:{x:{title:{display:true,text:'المساحة (م²)'}, grid:{display:false}},
+            y:{title:{display:true,text:'السعر (مليون جنيه)'}, grid:{color:'#ece8df'}}}}
+});
+
+const chHist = new Chart(document.getElementById('cHist'), {
+  type:'bar',
+  data:{labels:[], datasets:[{data:[], backgroundColor:C3, borderRadius:3}]},
+  options:{...optBase, plugins:{...optBase.plugins,
+    tooltip:{callbacks:{label:c => c.parsed.y + ' شقة'}}}}
+});
+
+const chComp = new Chart(document.getElementById('cComp'), {
+  type:'bar',
+  data:{labels:['داخل كمبوند','مستقلة'], datasets:[{data:[], backgroundColor:[C1,'#9aa5b1'], borderRadius:5}]},
+  options:{...optBase, plugins:{...optBase.plugins,
+    tooltip:{callbacks:{label:c => fmt(c.parsed.y) + ' جنيه/م²'}}}}
+});
+
+function trend(points){
+  const n = points.length;
+  if (n < 3) return [];
+  const mx = points.reduce((s,p)=>s+p.x,0)/n, my = points.reduce((s,p)=>s+p.y,0)/n;
+  let num=0, den=0;
+  for (const p of points){ num += (p.x-mx)*(p.y-my); den += (p.x-mx)**2; }
+  const b = den ? num/den : 0, a = my - b*mx;
+  const xs = points.map(p=>p.x);
+  return [{x:Math.min(...xs), y:a+b*Math.min(...xs)},{x:Math.max(...xs), y:a+b*Math.max(...xs)}];
+}
+
+function render(){
+  const lo = +sizeMin.value, hi = +sizeMax.value;
+  document.getElementById('sizeLabel').textContent = lo + ' - ' + hi;
+  document.getElementById('priceLabel').textContent = priceMax.value;
+  const rows = filtered();
+
+  document.getElementById('kN').textContent = fmt(rows.length);
+  document.getElementById('kPrice').innerHTML = rows.length ? mln(median(rows.map(r=>r.p))) + ' <small>جنيه</small>' : '-';
+  document.getElementById('kPpm2').innerHTML = rows.length ? fmt(Math.round(median(rows.map(r=>r.p/r.s)))) + ' <small>جنيه/م²</small>' : '-';
+  document.getElementById('kSize').innerHTML = rows.length ? fmt(Math.round(median(rows.map(r=>r.s)))) + ' <small>م²</small>' : '-';
+
+  const byArea = {};
+  rows.forEach(r => (byArea[r.a] = byArea[r.a] || []).push(r.p/r.s));
+  const entries = Object.entries(byArea).filter(([,v]) => v.length >= 3)
+      .map(([k,v]) => [k, Math.round(median(v)), v.length])
+      .sort((a,b) => b[1]-a[1])
+      .slice(0, 12)
+      .sort((a,b) => a[1]-b[1]);
+  chArea.data.labels = entries.map(e=>e[0]);
+  chArea.data.datasets[0].data = entries.map(e=>e[1]);
+  chArea.update('none');
+
+  const pts = rows.map(r => ({x:r.s, y:r.p/1e6}));
+  chScatter.data.datasets[0].data = pts;
+  chScatter.data.datasets[1].data = trend(pts);
+  chScatter.update('none');
+
+  const ppm = rows.map(r=>r.p/r.s);
+  const lo2 = Math.floor(Math.min(...ppm, 0)/5000)*5000;
+  const hi2 = Math.ceil(Math.max(...ppm, 1)/5000)*5000;
+  const nb = 10, w = (hi2-lo2)/nb || 1;
+  const bins = Array.from({length:nb}, (_,i)=>[lo2+i*w, lo2+(i+1)*w, 0]);
+  ppm.forEach(v => { const i = Math.min(nb-1, Math.max(0, Math.floor((v-lo2)/w))); bins[i][2]++; });
+  chHist.data.labels = bins.map(b => Math.round(b[0]/1000) + 'k');
+  chHist.data.datasets[0].data = bins.map(b=>b[2]);
+  chHist.update('none');
+
+  const comp = rows.filter(r=>r.c===1).map(r=>r.p/r.s);
+  const non = rows.filter(r=>r.c===0).map(r=>r.p/r.s);
+  chComp.data.datasets[0].data = [comp.length?Math.round(median(comp)):0, non.length?Math.round(median(non)):0];
+  chComp.update('none');
+}
+
+// ---------- estimator ----------
+const M = D.model;
+const estArea = document.getElementById('estArea');
+Object.keys(M.areas).sort().forEach(a => {
+  const o = document.createElement('option');
+  o.value = a; o.textContent = `${a} (${M.areas[a].n})`;
+  estArea.appendChild(o);
+});
+const estSize = document.getElementById('estSize');
+const estBeds = document.getElementById('estBeds');
+const estComp = document.getElementById('estComp');
+
+function estimate(){
+  const a = estArea.value, s = Math.max(30, Math.min(800, +estSize.value || 150));
+  const beds = +estBeds.value, comp = +estComp.value;
+  const area = M.areas[a];
+  if (!area) return;
+  const base = M.base;
+  let logp = base.intercept + area.coef + base.log_size*Math.log(s)
+             + base.beds*beds + base.baths*(area.anchor_baths || 2) + base.compound*comp;
+  const ppm2 = Math.exp(logp) * (area.calib || 1);
+  const price = ppm2 * s;
+  const band = M.error.median_ape/100;
+  const lo = price*(1-band), hi = price*(1+band);
+  document.getElementById('estPrice').textContent = mln(price) + ' جنيه';
+  document.getElementById('estBand').textContent = `النطاق المتوقع: ${mln(lo)} - ${mln(hi)} جنيه (${fmt(Math.round(ppm2))} جنيه/م²)`;
+  document.getElementById('estErr').textContent =
+    `خطأ النموذج على بيانات ما شافهاش (41 شقة): وسيط الخطأ ${M.error.median_ape}% ومتوسط الخطأ المطلق ${fmt(M.error.mae_ppm2)} جنيه/م². للمقارنة، وسيط سعر المتر للمنطقة لوحده خطأه ${M.baseline.median_ape}%. العينة ${D.stats.n} شقة، فالرقم تقدير مش سعر.`;
+}
+[estArea, estSize, estBeds, estComp].forEach(el => el.addEventListener('input', estimate));
+
+render();
+estimate();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+ "raw_rows": 50000,
+ "steps": [
+  {
+   "step": "apartments only",
+   "rows": 28282
+  },
+  {
+   "step": "with price and area",
+   "rows": 28282
+  },
+  {
+   "step": "Greater Cairo",
+   "rows": 26618
+  },
+  {
+   "step": "plausibility bounds",
+   "rows": 26372
+  }
+ ],
+ "clean_rows": 26372,
+ "median_ppm2": 51912,
+ "median_price": 7200000,
+ "median_size": 150,
+ "top_areas": {
+  "Maadi": {
+   "n": 63,
+   "median_ppm2": 194444
+  },
+  "Reve du nil": {
+   "n": 149,
+   "median_ppm2": 157500
+  },
+  "Six West Compound": {
+   "n": 20,
+   "median_ppm2": 156311
+  },
+  "Solana east": {
+   "n": 40,
+   "median_ppm2": 130859
+  },
+  "PX Palm Hills": {
+   "n": 66,
+   "median_ppm2": 121662
+  },
+  "Stei8ht Compound": {
+   "n": 51,
+   "median_ppm2": 120000
+  },
+  "Zamalek": {
+   "n": 66,
+   "median_ppm2": 118620
+  },
+  "The Estates Compound": {
+   "n": 29,
+   "median_ppm2": 111565
+  },
+  "Cairo Festival City": {
+   "n": 25,
+   "median_ppm2": 109489
+  },
+  "Mivida Compound": {
+   "n": 190,
+   "median_ppm2": 104881
+  }
+ },
+ "matched": {
+  "Sheikh Zayed": {
+   "n": 292,
+   "median_ppm2": 46667
+  },
+  "6th of October": {
+   "n": 315,
+   "median_ppm2": 36967
+  },
+  "New Cairo": {
+   "n": 1690,
+   "median_ppm2": 56222
+  },
+  "Heliopolis": {
+   "n": 225,
+   "median_ppm2": 31000
+  },
+  "Nasr City": {
+   "n": 330,
+   "median_ppm2": 23735
+  },
+  "El Shorouk": {
+   "n": 167,
+   "median_ppm2": 32000
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "source": "kaggle waddahali/real-estate-listings (Property Finder Egypt, March 2026)",
+ "raw_rows": 39713,
+ "steps": [
+  {
+   "step": "buy listings only",
+   "rows": 19803
+  },
+  {
+   "step": "apartments and studios only",
+   "rows": 10509
+  },
+  {
+   "step": "with a numeric price and size",
+   "rows": 10509
+  },
+  {
+   "step": "Greater Cairo (Cairo, Giza, Qalyubia)",
+   "rows": 9078
+  },
+  {
+   "step": "plausibility bounds on size, price and price per m2",
+   "dropped": 863,
+   "rows": 8215
+  },
+  {
+   "step": "drop duplicate listings",
+   "dropped": 1278,
+   "rows": 6937
+  }
+ ],
+ "final_rows": 6937,
+ "final_areas": 236,
+ "final_brokers": 519,
+ "listed_date_range": [
+  "2024-05-19",
+  "2026-03-04"
+ ]
+}

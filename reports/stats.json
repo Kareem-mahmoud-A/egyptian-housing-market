@@ -1,0 +1,1056 @@
+{
+ "n": 6937,
+ "median_price": 7000000,
+ "median_ppm2": 49383,
+ "median_size": 154,
+ "median_beds": 3.0,
+ "areas": [
+  {
+   "area": "Uptown Cairo",
+   "n": 59,
+   "median_ppm2": 98000,
+   "median_price": 16400000,
+   "median_size": 179,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "North Investors Area",
+   "n": 68,
+   "median_ppm2": 96113,
+   "median_price": 14150000,
+   "median_size": 176,
+   "governorate": "Cairo",
+   "compound_share": 0.04
+  },
+  {
+   "area": "New Zayed City",
+   "n": 231,
+   "median_ppm2": 72576,
+   "median_price": 9000000,
+   "median_size": 135,
+   "governorate": "Giza",
+   "compound_share": 0.03
+  },
+  {
+   "area": "Hyde Park",
+   "n": 179,
+   "median_ppm2": 71034,
+   "median_price": 10200000,
+   "median_size": 147,
+   "governorate": "Cairo",
+   "compound_share": 0.04
+  },
+  {
+   "area": "Cairo Alexandria Desert Road",
+   "n": 70,
+   "median_ppm2": 69751,
+   "median_price": 12378600,
+   "median_size": 188,
+   "governorate": "Giza",
+   "compound_share": 0.06
+  },
+  {
+   "area": "South Dahshur Link",
+   "n": 70,
+   "median_ppm2": 64820,
+   "median_price": 8660000,
+   "median_size": 154,
+   "governorate": "Giza",
+   "compound_share": 0.07
+  },
+  {
+   "area": "South Investors Area",
+   "n": 128,
+   "median_ppm2": 63754,
+   "median_price": 9000000,
+   "median_size": 150,
+   "governorate": "Cairo",
+   "compound_share": 0.02
+  },
+  {
+   "area": "Sheikh Zayed Compounds",
+   "n": 652,
+   "median_ppm2": 61451,
+   "median_price": 7250000,
+   "median_size": 144,
+   "governorate": "Giza",
+   "compound_share": 1.0
+  },
+  {
+   "area": "Tag Sultan",
+   "n": 13,
+   "median_ppm2": 61111,
+   "median_price": 9500000,
+   "median_size": 160,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Green Belt",
+   "n": 6,
+   "median_ppm2": 60946,
+   "median_price": 8542732,
+   "median_size": 145,
+   "governorate": "Giza",
+   "compound_share": 0.33
+  },
+  {
+   "area": "Mohamed Mazhar St.",
+   "n": 5,
+   "median_ppm2": 60377,
+   "median_price": 18000000,
+   "median_size": 270,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Garden Residence",
+   "n": 5,
+   "median_ppm2": 58801,
+   "median_price": 9000000,
+   "median_size": 192,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "The 5th Settlement",
+   "n": 2100,
+   "median_ppm2": 58494,
+   "median_price": 9000000,
+   "median_size": 160,
+   "governorate": "Cairo",
+   "compound_share": 0.85
+  },
+  {
+   "area": "Al Rehab",
+   "n": 49,
+   "median_ppm2": 55556,
+   "median_price": 7000000,
+   "median_size": 121,
+   "governorate": "Cairo",
+   "compound_share": 0.02
+  },
+  {
+   "area": "26th of July Corridor",
+   "n": 19,
+   "median_ppm2": 54167,
+   "median_price": 7750000,
+   "median_size": 166,
+   "governorate": "Giza",
+   "compound_share": 0.16
+  },
+  {
+   "area": "Privado",
+   "n": 153,
+   "median_ppm2": 52913,
+   "median_price": 6300000,
+   "median_size": 115,
+   "governorate": "Cairo",
+   "compound_share": 0.01
+  },
+  {
+   "area": "Diplo East",
+   "n": 5,
+   "median_ppm2": 52000,
+   "median_price": 6175000,
+   "median_size": 125,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "The 1st Settlement",
+   "n": 36,
+   "median_ppm2": 51276,
+   "median_price": 8442500,
+   "median_size": 168,
+   "governorate": "Cairo",
+   "compound_share": 0.03
+  },
+  {
+   "area": "6 October Compounds",
+   "n": 444,
+   "median_ppm2": 51119,
+   "median_price": 6800000,
+   "median_size": 144,
+   "governorate": "Giza",
+   "compound_share": 1.0
+  },
+  {
+   "area": "Maadi",
+   "n": 25,
+   "median_ppm2": 50909,
+   "median_price": 6200000,
+   "median_size": 150,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "6th District",
+   "n": 72,
+   "median_ppm2": 50220,
+   "median_price": 7833125,
+   "median_size": 160,
+   "governorate": "Cairo",
+   "compound_share": 0.03
+  },
+  {
+   "area": "Sarayat Al Maadi",
+   "n": 16,
+   "median_ppm2": 50000,
+   "median_price": 11500000,
+   "median_size": 250,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Noor City",
+   "n": 22,
+   "median_ppm2": 49017,
+   "median_price": 4875000,
+   "median_size": 108,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "The 6th Settlement",
+   "n": 68,
+   "median_ppm2": 48894,
+   "median_price": 6209300,
+   "median_size": 132,
+   "governorate": "Cairo",
+   "compound_share": 0.09
+  },
+  {
+   "area": "Madinaty",
+   "n": 61,
+   "median_ppm2": 48203,
+   "median_price": 4700000,
+   "median_size": 103,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Shooting Club Street",
+   "n": 5,
+   "median_ppm2": 47826,
+   "median_price": 9500000,
+   "median_size": 230,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "17th District",
+   "n": 8,
+   "median_ppm2": 47237,
+   "median_price": 8000000,
+   "median_size": 190,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "West Somid",
+   "n": 9,
+   "median_ppm2": 47000,
+   "median_price": 7500000,
+   "median_size": 145,
+   "governorate": "Giza",
+   "compound_share": 0.44
+  },
+  {
+   "area": "DeJoya 4",
+   "n": 21,
+   "median_ppm2": 45489,
+   "median_price": 6600000,
+   "median_size": 145,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Sheraton Al Matar",
+   "n": 51,
+   "median_ppm2": 44901,
+   "median_price": 6900000,
+   "median_size": 160,
+   "governorate": "Cairo",
+   "compound_share": 0.02
+  },
+  {
+   "area": "Almazah",
+   "n": 22,
+   "median_ppm2": 44602,
+   "median_price": 9300000,
+   "median_size": 142,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Ivoire",
+   "n": 13,
+   "median_ppm2": 43333,
+   "median_price": 5500000,
+   "median_size": 132,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Mohi Al Din Abou El Ezz St.",
+   "n": 9,
+   "median_ppm2": 43182,
+   "median_price": 8000000,
+   "median_size": 195,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "The 3rd Settlement",
+   "n": 11,
+   "median_ppm2": 43166,
+   "median_price": 4689960,
+   "median_size": 135,
+   "governorate": "Cairo",
+   "compound_share": 0.09
+  },
+  {
+   "area": "El Shorouk Compounds",
+   "n": 135,
+   "median_ppm2": 42424,
+   "median_price": 6200000,
+   "median_size": 148,
+   "governorate": "Cairo",
+   "compound_share": 1.0
+  },
+  {
+   "area": "New Heliopolis Compounds",
+   "n": 23,
+   "median_ppm2": 41860,
+   "median_price": 4500000,
+   "median_size": 124,
+   "governorate": "Cairo",
+   "compound_share": 1.0
+  },
+  {
+   "area": "Fayoum Desert road",
+   "n": 44,
+   "median_ppm2": 41189,
+   "median_price": 6400000,
+   "median_size": 140,
+   "governorate": "Giza",
+   "compound_share": 0.09
+  },
+  {
+   "area": "Roxy",
+   "n": 6,
+   "median_ppm2": 40682,
+   "median_price": 7051500,
+   "median_size": 136,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Ganoob El Acadimia",
+   "n": 25,
+   "median_ppm2": 38636,
+   "median_price": 8400000,
+   "median_size": 205,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Giza District",
+   "n": 5,
+   "median_ppm2": 38462,
+   "median_price": 7500000,
+   "median_size": 211,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Ext North Inves Area",
+   "n": 5,
+   "median_ppm2": 37879,
+   "median_price": 6200000,
+   "median_size": 198,
+   "governorate": "Cairo",
+   "compound_share": 0.2
+  },
+  {
+   "area": "12th District",
+   "n": 28,
+   "median_ppm2": 37389,
+   "median_price": 6125000,
+   "median_size": 134,
+   "governorate": "Giza",
+   "compound_share": 0.14
+  },
+  {
+   "area": "El Yasmeen",
+   "n": 22,
+   "median_ppm2": 36735,
+   "median_price": 7350000,
+   "median_size": 200,
+   "governorate": "Cairo",
+   "compound_share": 0.05
+  },
+  {
+   "area": "El Katameya",
+   "n": 74,
+   "median_ppm2": 36702,
+   "median_price": 5337475,
+   "median_size": 159,
+   "governorate": "Cairo",
+   "compound_share": 1.0
+  },
+  {
+   "area": "4th District",
+   "n": 31,
+   "median_ppm2": 36638,
+   "median_price": 5000000,
+   "median_size": 150,
+   "governorate": "Giza",
+   "compound_share": 0.06
+  },
+  {
+   "area": "R8",
+   "n": 33,
+   "median_ppm2": 36000,
+   "median_price": 4353750,
+   "median_size": 145,
+   "governorate": "Cairo",
+   "compound_share": 0.03
+  },
+  {
+   "area": "Sage Lakes Residence",
+   "n": 19,
+   "median_ppm2": 35490,
+   "median_price": 4849600,
+   "median_size": 150,
+   "governorate": "Cairo",
+   "compound_share": 0.05
+  },
+  {
+   "area": "Mostakbal City Compounds",
+   "n": 369,
+   "median_ppm2": 35429,
+   "median_price": 5500000,
+   "median_size": 147,
+   "governorate": "Cairo",
+   "compound_share": 1.0
+  },
+  {
+   "area": "Degla",
+   "n": 25,
+   "median_ppm2": 35294,
+   "median_price": 6500000,
+   "median_size": 175,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "El Banafseg",
+   "n": 41,
+   "median_ppm2": 35227,
+   "median_price": 7300000,
+   "median_size": 210,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Ashgar Heights",
+   "n": 5,
+   "median_ppm2": 35075,
+   "median_price": 4800000,
+   "median_size": 133,
+   "governorate": "Giza",
+   "compound_share": 0.4
+  },
+  {
+   "area": "New Capital Compounds",
+   "n": 236,
+   "median_ppm2": 34770,
+   "median_price": 5600000,
+   "median_size": 156,
+   "governorate": "Cairo",
+   "compound_share": 1.0
+  },
+  {
+   "area": "Al Mesaha St.",
+   "n": 5,
+   "median_ppm2": 33333,
+   "median_price": 5600000,
+   "median_size": 170,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Park View Haptown",
+   "n": 5,
+   "median_ppm2": 32820,
+   "median_price": 6000000,
+   "median_size": 195,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "7th District",
+   "n": 22,
+   "median_ppm2": 32310,
+   "median_price": 5650000,
+   "median_size": 179,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Al Wahat Road",
+   "n": 34,
+   "median_ppm2": 32211,
+   "median_price": 3646570,
+   "median_size": 126,
+   "governorate": "Giza",
+   "compound_share": 0.12
+  },
+  {
+   "area": "El Lotus",
+   "n": 61,
+   "median_ppm2": 32164,
+   "median_price": 5500000,
+   "median_size": 175,
+   "governorate": "Cairo",
+   "compound_share": 0.02
+  },
+  {
+   "area": "11th District",
+   "n": 6,
+   "median_ppm2": 31867,
+   "median_price": 4600000,
+   "median_size": 126,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Ahmed Orabi St.",
+   "n": 7,
+   "median_ppm2": 31667,
+   "median_price": 5850000,
+   "median_size": 180,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "16th District",
+   "n": 21,
+   "median_ppm2": 31407,
+   "median_price": 5125000,
+   "median_size": 170,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "13th District",
+   "n": 9,
+   "median_ppm2": 31407,
+   "median_price": 6000000,
+   "median_size": 165,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "15th District",
+   "n": 7,
+   "median_ppm2": 31407,
+   "median_price": 5150000,
+   "median_size": 160,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "14th District",
+   "n": 11,
+   "median_ppm2": 31044,
+   "median_price": 6000000,
+   "median_size": 199,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "1st District",
+   "n": 18,
+   "median_ppm2": 30893,
+   "median_price": 4925000,
+   "median_size": 165,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Al Narges",
+   "n": 59,
+   "median_ppm2": 30756,
+   "median_price": 5300000,
+   "median_size": 170,
+   "governorate": "Cairo",
+   "compound_share": 0.02
+  },
+  {
+   "area": "Al Motamayez District",
+   "n": 12,
+   "median_ppm2": 30732,
+   "median_price": 6695000,
+   "median_size": 174,
+   "governorate": "Giza",
+   "compound_share": 0.08
+  },
+  {
+   "area": "Sheikh Zayed City",
+   "n": 6,
+   "median_ppm2": 30429,
+   "median_price": 5223750,
+   "median_size": 175,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Hadayek October",
+   "n": 58,
+   "median_ppm2": 30005,
+   "median_price": 4326588,
+   "median_size": 140,
+   "governorate": "Giza",
+   "compound_share": 0.14
+  },
+  {
+   "area": "El Mahkama Square",
+   "n": 5,
+   "median_ppm2": 29783,
+   "median_price": 6000000,
+   "median_size": 197,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Northern Expansions",
+   "n": 51,
+   "median_ppm2": 29231,
+   "median_price": 4612000,
+   "median_size": 151,
+   "governorate": "Giza",
+   "compound_share": 0.1
+  },
+  {
+   "area": "Zahraa El Maadi",
+   "n": 46,
+   "median_ppm2": 28220,
+   "median_price": 4417000,
+   "median_size": 164,
+   "governorate": "Cairo",
+   "compound_share": 0.17
+  },
+  {
+   "area": "Boardwalk",
+   "n": 5,
+   "median_ppm2": 28000,
+   "median_price": 4500000,
+   "median_size": 150,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Skyramp",
+   "n": 6,
+   "median_ppm2": 27948,
+   "median_price": 4575000,
+   "median_size": 165,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Ard El Golf",
+   "n": 6,
+   "median_ppm2": 27875,
+   "median_price": 4270000,
+   "median_size": 155,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "2nd District",
+   "n": 10,
+   "median_ppm2": 27870,
+   "median_price": 5575000,
+   "median_size": 175,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Green City",
+   "n": 6,
+   "median_ppm2": 27851,
+   "median_price": 4024750,
+   "median_size": 139,
+   "governorate": "Giza",
+   "compound_share": 0.67
+  },
+  {
+   "area": "6th Zone",
+   "n": 16,
+   "median_ppm2": 27639,
+   "median_price": 4950000,
+   "median_size": 172,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "New Narges",
+   "n": 15,
+   "median_ppm2": 27333,
+   "median_price": 4535000,
+   "median_size": 170,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "9th District",
+   "n": 16,
+   "median_ppm2": 26804,
+   "median_price": 4900000,
+   "median_size": 182,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "5th District",
+   "n": 13,
+   "median_ppm2": 26667,
+   "median_price": 4000000,
+   "median_size": 170,
+   "governorate": "Qalyubia",
+   "compound_share": 0.0
+  },
+  {
+   "area": "8th District",
+   "n": 21,
+   "median_ppm2": 26546,
+   "median_price": 5150000,
+   "median_size": 183,
+   "governorate": "Giza",
+   "compound_share": 0.05
+  },
+  {
+   "area": "Riviera City",
+   "n": 12,
+   "median_ppm2": 25192,
+   "median_price": 4700000,
+   "median_size": 165,
+   "governorate": "Giza",
+   "compound_share": 0.08
+  },
+  {
+   "area": "New Maadi",
+   "n": 7,
+   "median_ppm2": 24583,
+   "median_price": 5750000,
+   "median_size": 225,
+   "governorate": "Cairo",
+   "compound_share": 0.14
+  },
+  {
+   "area": "Al Hadaba Al Olya",
+   "n": 6,
+   "median_ppm2": 24541,
+   "median_price": 4110000,
+   "median_size": 155,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Al Andalus District",
+   "n": 93,
+   "median_ppm2": 24516,
+   "median_price": 4300000,
+   "median_size": 170,
+   "governorate": "Cairo",
+   "compound_share": 0.02
+  },
+  {
+   "area": "Rewaya",
+   "n": 5,
+   "median_ppm2": 24490,
+   "median_price": 5150000,
+   "median_size": 160,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "10th District",
+   "n": 17,
+   "median_ppm2": 24074,
+   "median_price": 3550000,
+   "median_size": 145,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Namya West",
+   "n": 15,
+   "median_ppm2": 23022,
+   "median_price": 4500000,
+   "median_size": 194,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Nasr City Compounds",
+   "n": 18,
+   "median_ppm2": 22674,
+   "median_price": 2180000,
+   "median_size": 96,
+   "governorate": "Cairo",
+   "compound_share": 1.0
+  },
+  {
+   "area": "Abou El Houl",
+   "n": 8,
+   "median_ppm2": 20961,
+   "median_price": 3965000,
+   "median_size": 160,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "New October City",
+   "n": 14,
+   "median_ppm2": 20294,
+   "median_price": 3347400,
+   "median_size": 170,
+   "governorate": "Giza",
+   "compound_share": 0.14
+  },
+  {
+   "area": "Al Hadaba Al Wosta",
+   "n": 14,
+   "median_ppm2": 17925,
+   "median_price": 2891250,
+   "median_size": 155,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  },
+  {
+   "area": "5th Area",
+   "n": 8,
+   "median_ppm2": 17755,
+   "median_price": 3072500,
+   "median_size": 165,
+   "governorate": "Cairo",
+   "compound_share": 0.25
+  },
+  {
+   "area": "Gate 4 - Mena",
+   "n": 15,
+   "median_ppm2": 17071,
+   "median_price": 2390000,
+   "median_size": 135,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Gate 1 - Khofo",
+   "n": 7,
+   "median_ppm2": 16927,
+   "median_price": 2475000,
+   "median_size": 140,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Gate 2 - Ahmose",
+   "n": 6,
+   "median_ppm2": 15644,
+   "median_price": 2420000,
+   "median_size": 150,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Hadayek El Ahram",
+   "n": 11,
+   "median_ppm2": 15000,
+   "median_price": 1880000,
+   "median_size": 130,
+   "governorate": "Giza",
+   "compound_share": 0.0
+  },
+  {
+   "area": "Faisal",
+   "n": 15,
+   "median_ppm2": 12588,
+   "median_price": 1400000,
+   "median_size": 115,
+   "governorate": "Giza",
+   "compound_share": 0.2
+  },
+  {
+   "area": "El Motamayez District",
+   "n": 17,
+   "median_ppm2": 11379,
+   "median_price": 1600000,
+   "median_size": 125,
+   "governorate": "Cairo",
+   "compound_share": 0.0
+  }
+ ],
+ "size_buckets": [
+  {
+   "bucket": "25-90",
+   "n": 609,
+   "median_ppm2": 61628
+  },
+  {
+   "bucket": "90-130",
+   "n": 1281,
+   "median_ppm2": 53719
+  },
+  {
+   "bucket": "130-180",
+   "n": 3112,
+   "median_ppm2": 46727
+  },
+  {
+   "bucket": "180-250",
+   "n": 1636,
+   "median_ppm2": 45317
+  },
+  {
+   "bucket": "250-400",
+   "n": 291,
+   "median_ppm2": 45370
+  }
+ ],
+ "compound": {
+  "compound": {
+   "n": 3883,
+   "median_ppm2": 53121
+  },
+  "non_compound": {
+   "n": 3054,
+   "median_ppm2": 43491
+  }
+ },
+ "new_city": {
+  "new_city": {
+   "n": 4875,
+   "median_ppm2": 53500
+  },
+  "old_cairo": {
+   "n": 2062,
+   "median_ppm2": 38784
+  }
+ },
+ "overpriced_share_1_25": 0.266,
+ "underpriced_share_0_8": 0.26,
+ "top_overpriced": [
+  {
+   "area": "Gate 4 - Mena",
+   "size": 150.0,
+   "price": 21750000,
+   "ppm2": 145000,
+   "ratio": 8.49,
+   "title": "استلم وحدتك فورى ومحاره هديه خلال شهر رمضان",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-giza-hadayek-el-ahram-gate-4-mena-2Pdg9umIFCi.html"
+  },
+  {
+   "area": "Mostakbal City Compounds",
+   "size": 25.0,
+   "price": 6000000,
+   "ppm2": 240000,
+   "ratio": 6.77,
+   "title": "Own Apartment 184m in Bloomfields next to Hap Town",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-cairo-mostakbal-city---future-city-mostakbal-city-compounds-bloomfields-2PnS2tw7He4.html"
+  },
+  {
+   "area": "6 October Compounds",
+   "size": 35.0,
+   "price": 8000000,
+   "ppm2": 228571,
+   "ratio": 4.47,
+   "title": "Apart 114m Finished In PX Palm hills 5%DP Over10Y",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-giza-6-october-city-6-october-compounds-px-palm-hills-2Pr36ow7Yoq.html"
+  },
+  {
+   "area": "26th of July Corridor",
+   "size": 35.0,
+   "price": 8000000,
+   "ppm2": 228571,
+   "ratio": 4.22,
+   "title": "Finished service apartment in 2O5 next Arkan Plaza",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-giza-sheikh-zayed-city-26th-of-july-corridor-arkan-plaza-2PrzOsG3ZJo.html"
+  },
+  {
+   "area": "The 5th Settlement",
+   "size": 40.0,
+   "price": 9702000,
+   "ppm2": 242550,
+   "ratio": 4.15,
+   "title": "Ready Unit stunning double view landscape & pool !",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-cairo-new-cairo-city-the-5th-settlement-5th-settlement-compounds-stone-residence-2PqPsC1LbIe.html"
+  },
+  {
+   "area": "Abou El Houl",
+   "size": 99.0,
+   "price": 8514000,
+   "ppm2": 86000,
+   "ratio": 4.1,
+   "title": "ترجمة Ready-to-move-in apartments for salein the M",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-cairo-new-cairo-city-abou-el-houl-mohamed-naguib-axis-2PcvisVbnqS.html"
+  },
+  {
+   "area": "The 5th Settlement",
+   "size": 234.0,
+   "price": 54344000,
+   "ppm2": 232239,
+   "ratio": 3.97,
+   "title": "Apartment for sale in Sodic Villette",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-cairo-new-cairo-city-the-5th-settlement-5th-settlement-compounds-villette-2PrkLYClg0G.html"
+  },
+  {
+   "area": "Al Andalus District",
+   "size": 140.0,
+   "price": 13500000,
+   "ppm2": 96429,
+   "ratio": 3.93,
+   "title": "FOR SALE Apartment in Regents Park New Cairo",
+   "url": "https://www.propertyfinder.eg/en/plp/buy/apartment-for-sale-cairo-new-cairo-city-al-andalus-district-regents-park-2Pro7xSAbq4.html"
+  }
+ ],
+ "model": {
+  "estimator": "ridge on log(price per m2): area, log size, bedrooms, bathrooms, compound; per-area calibration to the observed area median",
+  "train_rows": 5227,
+  "test_rows": 1307,
+  "areas_modelled": 74,
+  "cv_folds": 5,
+  "ridge_alpha": 0.03,
+  "cv_mae_log": 0.3156,
+  "size_elasticity": -0.25,
+  "compound_premium_pct": 44.8,
+  "size_effect_plus_10pct": -2.4,
+  "beds_effect_per_bedroom_pct": -12.3,
+  "model_test": {
+   "mae_ppm2": 16983,
+   "mape": 36.6,
+   "median_ape": 23.3,
+   "median_abs_error_ppm2": 11859
+  },
+  "baseline_test": {
+   "mae_ppm2": 17513,
+   "mape": 37.1,
+   "median_ape": 23.5,
+   "median_abs_error_ppm2": 11944
+  },
+  "baseline_note": "median price per m2 of the same area in the training set",
+  "example_150m2_egp_error": 2547450,
+  "baseline_150m2_egp_error": 2626950
+ },
+ "source": "kaggle waddahali/real-estate-listings (Property Finder Egypt, March 2026)",
+ "listed_date_range": [
+  "2024-05-19",
+  "2026-03-04"
+ ]
+}
