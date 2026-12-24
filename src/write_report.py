@@ -1,8 +1,8 @@
-"""Generate the Arabic report and the Power BI guide for the rebuilt (Kaggle) project."""
+"""Generate the full report and the Power BI build guide from the project's own numbers."""
 import json
 import os
 
-BASE = "/workspace/eg-housing"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 stats = json.load(open(os.path.join(BASE, "reports/stats.json")))
 log = json.load(open(os.path.join(BASE, "data/cleaning_log.json")))
 model = stats["model"]
@@ -19,17 +19,17 @@ newc = stats["new_city"]
 comp_prem = (comp["compound"]["median_ppm2"] / comp["non_compound"]["median_ppm2"] - 1) * 100
 newc_diff = (newc["new_city"]["median_ppm2"] / newc["old_cairo"]["median_ppm2"] - 1) * 100
 
-STEP_AR = {
-    "buy listings only": "إعلانات البيع فقط",
-    "apartments and studios only": "شقق واستوديوهات فقط",
-    "with a numeric price and size": "فيها سعر ومساحة رقميين",
-    "Greater Cairo (Cairo, Giza, Qalyubia)": "القاهرة الكبرى (القاهرة والجيزة والقليوبية)",
-    "plausibility bounds on size, price and price per m2": "استبعاد القيم غير المنطقية (مساحة 25-400 م²، سعر متر 4,000-250,000)",
-    "drop duplicate listings": "حذف الإعلانات المكررة",
+STEP_EN = {
+    "buy listings only": "sale listings only",
+    "apartments and studios only": "apartments and studios only",
+    "with a numeric price and size": "with a numeric price and size",
+    "Greater Cairo (Cairo, Giza, Qalyubia)": "Greater Cairo (Cairo, Giza, Qalyubia)",
+    "plausibility bounds on size, price and price per m2": "plausibility bounds on size, price and price per m² (size 25-400 m², price per m² 4,000-250,000)",
+    "drop duplicate listings": "duplicate listings removed",
 }
 steps = "\n".join(
-    f"- {STEP_AR.get(s['step'], s['step'])}: باقي {s['rows']:,} صف"
-    + (f" (اتشال {s['dropped']:,})" if s.get("dropped") else "")
+    f"- {STEP_EN.get(s['step'], s['step'])}: {s['rows']:,} rows left"
+    + (f" ({s['dropped']:,} dropped)" if s.get("dropped") else "")
     for s in log["steps"])
 
 area_rows = "\n".join(
@@ -44,171 +44,170 @@ audit_rows = "\n".join(
 bayut_rows = "\n".join(
     f"| {k} | {v['n']:,} | {f(v['median_ppm2'])} |" for k, v in bayut["matched"].items())
 
-report = f"""# سوق شقق القاهرة الكبرى: تحليل أسعار الطلب
+report = f"""# Greater Cairo apartment market: asking prices
 
-## السؤال
-إيه اللي بيحدد سعر متر الشقة في القاهرة الكبرى؟ هل المنطقة لوحدها كفاية للتقدير، ولا المساحة ونوع الوحدة بيفرقوا؟ وهل نقدر نبني أداة تقدّر سعر شقة بدقة معقولة، ونقارن بيها الإعلانات بالسوق؟
+## The questions
+What sets the price per square metre of an apartment in Greater Cairo? Is the area on its own enough to estimate it, or do size and property type matter too? And can we build a tool that estimates an apartment's price to a reasonable accuracy, and use it to compare listings against the market?
 
-## ليه البيانات دي
-المشروع الأول اتبنى على 242 شقة جمعتها بنفسي من موقع RE/MAX مصر. العينة كانت صغيرة ومتحيزة لشبكة مكاتب واحدة، فقررنا نبنيه على أكبر داتاسيت مصري حقيقي متاح. راجعنا ستة مرشحين على Kaggle واتأكدنا من كل واحد من برّه (عدد الصفوف، الأعمدة، تاريخ التحديث، الترخيص، ومصدر البيانات):
+## Why this data
+The first version of this project was built on 242 apartments I collected myself from RE/MAX Egypt. That sample was small and biased towards one brokerage's network, so I rebuilt the project on the largest real Egyptian listing dataset available. I reviewed six candidates on Kaggle and checked each one from outside (row count, columns, last update, licence and the underlying source):
 
-| الداتاسيت | الصفوف | الأعمدة | آخر تحديث | الترخيص | الحكم |
+| Dataset | Rows | Columns | Last update | Licence | Verdict |
 |---|---|---|---|---|---|
-| **waddahali/real-estate-listings** | **39,713** | 53 | مارس 2026 | CC BY-NC-SA 4.0 | **مختار**: أحدث وأغنى، هيكل مواقع (مدينة/حي/منطقة فرعية)، إحداثيات، تاريخ إعلان |
-| hassankhaled21/egyptian-real-estate-listings | ~20,000 | 11 | أغسطس 2025 | CC BY-SA 4.0 | أصغر وأقدم وأعمدة أقل |
-| ameribrahim/real-estate-bayot-egypt | 50,000 | 10 | يناير 2025 | MIT | أكبر صفوفًا لكن أقدم بسنتين، بدون هيكل مواقع ولا تواريخ ولا إحداثيات |
-| abdelwahabkamal/egypt-housing-prices | ~54,000 | 8 | 2021 | CC0 | أقدم بكتير، OLX، إيجار وبيع مخلوطين |
-| mohamedebrahim88/greater-cairo-real-estate-prices | 5,578 | 12 | ديسمبر 2025 | CC BY 4.0 | أصغر، ومُنظّف مسبقًا بدون روابط أو إحداثيات |
-| zaherelsiddik/egypt-real-estate-prices-compounds-2026 | 1,000 + 97 | — | نوفمبر 2026 | — | صغير جدًا، أغلب قيمته في جداول الكمبوندات |
+| **waddahali/real-estate-listings** | **39,713** | 53 | March 2026 | CC BY-NC-SA 4.0 | **chosen**: newest and richest, site hierarchy (city/district/sub-area), coordinates, listing dates |
+| hassankhaled21/egyptian-real-estate-listings | ~20,000 | 11 | August 2025 | CC BY-SA 4.0 | smaller, older, fewer columns |
+| ameribrahim/real-estate-bayot-egypt | 50,000 | 10 | January 2025 | MIT | more rows but two years older, no site hierarchy, no dates, no coordinates |
+| abdelwahabkamal/egypt-housing-prices | ~54,000 | 8 | 2021 | CC0 | much older, OLX, rent and sale mixed together |
+| mohamedebrahim88/greater-cairo-real-estate-prices | 5,578 | 12 | December 2025 | CC BY 4.0 | smaller, pre-cleaned, no links or coordinates |
+| zaherelsiddik/egypt-real-estate-prices-compounds-2026 | 1,000 + 97 | — | November 2026 | — | very small, most of its value in the compound tables |
 
-الداتاسيت المختار: **Egypt Real Estate Data 2026** لـ Waddah Ali، 39,713 إعلان اتجمعوا من Property Finder مصر في مارس 2026 (18,803 بيع و19,910 إيجار، 53 عمود، إحداثيات لكل إعلان). الترخيص **CC BY-NC-SA 4.0**: استخدام غير تجاري مع ذكر المصدر، وده مذكور هنا.
+The chosen dataset: **Egypt Real Estate Data 2026** by Waddah Ali, 39,713 listings collected from Property Finder Egypt in March 2026 (19,803 for sale and 19,910 for rent, 53 columns, coordinates on every listing). Licence **CC BY-NC-SA 4.0**: non-commercial use with attribution, noted here.
 
-اللي خسر: بيانات Bayut أكبر فعليًا (50 ألف صف، و26,372 شقة بعد التنظيف) لكنها من يناير 2025، أي أقدم بحوالي 14 شهر في سوق اتحرك كتير، وأسماء المناطق فيها غير متسقة (أسماء كمبوندات في خانة المنطقة، ووسيط سعر متر في المعادي 194,444 جنيه وهو رقم غير معقول). استخدمناها كفحص مستقل (تحت) مش كأساس.
+What that costs: the Bayut data is in fact larger (50,000 rows, 26,372 apartments after cleaning) but it is from January 2025, roughly 14 months older in a market that moved a lot, and its area names are inconsistent (compound names in the area column, and a median price per m² in Maadi of EGP 194,444, which is not a credible number). I used it as an independent check (below), not as the base.
 
-## البيانات والتنظيف
-من {log['raw_rows']:,} صف خام:
+## The data and the cleaning
+From {log['raw_rows']:,} raw rows:
 {steps}
 
-**النتيجة: {n:,} شقة للبيع في القاهرة الكبرى، في {log['final_areas']} منطقة، من {log['final_brokers']:,} مكتب عقاري. تواريخ الإعلانات من {log['listed_date_range'][0]} إلى {log['listed_date_range'][1]}، والجمع في مارس 2026.**
+**Result: {n:,} apartments for sale in Greater Cairo across {log['final_areas']} distinct area labels, {len(areas)} of which hold five or more listings (those are the areas analysed below), from {log['final_brokers']:,} brokerages. Listing dates run from {log['listed_date_range'][0]} to {log['listed_date_range'][1]}, and the collection date is March 2026.**
 
-## النتائج
+## Results
 
-### 1) سعر المتر لكل منطقة (أعلى 14 منطقة، والمناطق اللي فيها 5 شقق أو أكتر)
-| المنطقة | عدد الشقق | وسيط سعر المتر (جنيه) | وسيط سعر الشقة | وسيط المساحة (م²) |
+### 1) Price per m² by area (top 14 areas, areas with 5 or more apartments)
+| Area | Apartments | Median price per m² (EGP) | Median price (EGP) | Median size (m²) |
 |---|---|---|---|---|
 {area_rows}
 
-وسيط سعر المتر في العينة كلها **{f(stats['median_ppm2'])} جنيه/م²**، ووسيط سعر الشقة **{f(stats['median_price'])} جنيه**، ووسيط المساحة **{round(stats['median_size'])} م²**.
+Across the whole sample the median price per m² is **EGP {f(stats['median_ppm2'])}/m²**, the median apartment price is **EGP {f(stats['median_price'])}**, and the median size is **{round(stats['median_size'])} m²**.
 
-### 2) السعر مع المساحة
-| مدى المساحة (م²) | عدد الشقق | وسيط سعر المتر (جنيه) |
+### 2) Price against size
+| Size range (m²) | Apartments | Median price per m² (EGP) |
 |---|---|---|
 {size_rows}
 
-سعر المتر بيقل مع المساحة: من {f(size_b[0]['median_ppm2'])} جنيه/م² للشقق الصغيرة (أقل من 130 م²) لـ {f(size_b[-1]['median_ppm2'])} للشقق الكبيرة (250-400 م²).
+Price per m² falls as size rises: from EGP {f(size_b[0]['median_ppm2'])}/m² for the smallest apartments (under 130 m²) to EGP {f(size_b[-1]['median_ppm2'])} for the largest (250-400 m²).
 
-### 3) الكمبوند والمدن الجديدة
-- داخل كمبوند: وسيط **{f(comp['compound']['median_ppm2'])} جنيه/م²** (عدد {comp['compound']['n']:,}) مقابل **{f(comp['non_compound']['median_ppm2'])}** برة الكمبوند (عدد {comp['non_compound']['n']:,})، فرق **{comp_prem:+.0f}%**.
-- المدن الجديدة: **{f(newc['new_city']['median_ppm2'])}** جنيه/م² (عدد {newc['new_city']['n']:,}) مقابل **{f(newc['old_cairo']['median_ppm2'])}** في القاهرة القديمة (عدد {newc['old_cairo']['n']:,})، فرق **{newc_diff:+.0f}%**.
+### 3) Compounds and the new cities
+- Inside a compound: median **EGP {f(comp['compound']['median_ppm2'])}/m²** ({comp['compound']['n']:,} apartments) against **{f(comp['non_compound']['median_ppm2'])}** outside ({comp['non_compound']['n']:,}), a gap of **{comp_prem:+.0f}%**.
+- New cities: **{f(newc['new_city']['median_ppm2'])}** EGP/m² ({newc['new_city']['n']:,} apartments) against **{f(newc['old_cairo']['median_ppm2'])}** in old Cairo ({newc['old_cairo']['n']:,}), a gap of **{newc_diff:+.0f}%**.
 
-### 4) مين بيبالغ في السعر بالنسبة لمنطقته
-**{round(stats['overpriced_share_1_25']*100)}%** من الإعلانات بتطلب 25% أو أكتر فوق وسيط منطقتها، و**{round(stats['underpriced_share_0_8']*100)}%** بتطلب 20% أو أقل من الوسيط.
+### 4) Who asks well above their area
+**{round(stats['overpriced_share_1_25']*100)}%** of listings ask 25% or more above their area's median, and **{round(stats['underpriced_share_0_8']*100)}%** ask 20% or more below it.
 
-## النموذج
-- **الطريقة:** ريدج على `log(سعر المتر)` بمتغيرات المنطقة، لوغاريتم المساحة، عدد غرف النوم، الحمامات، وهل الشقة داخل كمبوند. بعدها معايرة لكل منطقة بحيث التقدير عند وسيط مساحة المنطقة يساوي وسيط سعر المتر فيها.
-- **التقييم:** 80/20 ({model['train_rows']:,} تدريب / {model['test_rows']:,} اختبار) + 5-fold CV لاختيار alpha ({model['ridge_alpha']}).
-- **على بيانات ما شافهاش:** وسيط الخطأ **{model['model_test']['median_ape']}%**، متوسط الخطأ المطلق **{f(model['model_test']['mae_ppm2'])} جنيه/م²**، ووسيط الخطأ المطلق **{f(model['model_test']['median_abs_error_ppm2'])} جنيه/م²**.
-- **الأساس (وسيط سعر متر المنطقة لوحده):** وسيط خطأ **{model['baseline_test']['median_ape']}%** ومتوسط خطأ مطلق **{f(model['baseline_test']['mae_ppm2'])} جنيه/م²**.
-- **القراءة الصريحة:** الفرق بين النموذج والأساس صغير جدًا ({model['model_test']['median_ape']}% مقابل {model['baseline_test']['median_ape']}%). يعني على 6,937 شقة، **المنطقة لوحدها بتفسر أغلب السعر**، والمساحة والكمبوند بيضيفوا هامش بسيط. ده نتيجة مش عيب في النموذج: سعر المتر في القاهرة بيتحدد بالموقع أساسًا.
-- **اللي بيحرك السعر:** كل ما المساحة تزيد 10%، سعر المتر يقل حوالي **{abs(model['size_effect_plus_10pct']):.1f}%**. الكمبوند بيضيف حوالي **{model['compound_premium_pct']:.1f}%** بعد التحكم في المنطقة (الفرق الوصفي الخام {comp_prem:+.0f}%).
-- **لشقة 150 م²:** متوسط خطأ التقدير حوالي **{f(model['example_150m2_egp_error'])} جنيه** (الأساس {f(model['baseline_150m2_egp_error'])}). عشان كده الداشبورد بيعرض نطاق مش رقم.
+## The model
+- **Method:** ridge regression on `log(price per m²)` with area, log size, bedrooms, bathrooms and an in-compound flag, then a per-area calibration so the estimate at that area's median size equals its median price per m².
+- **Evaluation:** 80/20 split ({model['train_rows']:,} train / {model['test_rows']:,} test) plus 5-fold CV to choose alpha ({model['ridge_alpha']}).
+- **On data it has not seen:** median error **{model['model_test']['median_ape']}%**, mean absolute error **EGP {f(model['model_test']['mae_ppm2'])}/m²**, median absolute error **EGP {f(model['model_test']['median_abs_error_ppm2'])}/m²**.
+- **Baseline (the area's median price per m² alone):** median error **{model['baseline_test']['median_ape']}%** and mean absolute error **EGP {f(model['baseline_test']['mae_ppm2'])}/m²**.
+- **The honest reading:** the gap between the model and the baseline is very small ({model['model_test']['median_ape']}% versus {model['baseline_test']['median_ape']}%). Across 6,937 apartments, **the area alone explains most of the price**, and size and compound add a thin margin. That is a result, not a defect in the model: price per m² in Cairo is set mainly by location.
+- **What moves the price:** for every 10% more size, price per m² falls by about **{abs(model['size_effect_plus_10pct']):.1f}%**. A compound adds about **{model['compound_premium_pct']:.1f}%** once area is controlled for (the raw descriptive gap is {comp_prem:+.0f}%).
+- **For a 150 m² apartment:** the typical estimate is off by about **EGP {f(model['example_150m2_egp_error'])}** (baseline: {f(model['baseline_150m2_egp_error'])}). That is why the dashboard shows a range rather than a single number.
 
-## تدقيق: هل جمعنا الصغير يتفق مع السوق؟
-جمعت بنفسي 242 شقة من موقع RE/MAX مصر في ديسمبر 2026 (كل إعلانات البيع في الموقع، مفيش عينة). مقارنتها بالداتاسيت الكبير في نفس المناطق:
+## Audit: does my small crawl agree with the market?
+I collected 242 apartments from RE/MAX Egypt myself in December 2026 (every sale listing on the site, not a sample), and compared them with the large dataset in the same areas:
 
-| المنطقة | شقق جمعنا | وسيط سعر المتر (جمعنا) | شقق الداتاسيت | وسيط سعر المتر (الداتاسيت) | الفرق |
+| Area | My crawl | Median price per m² (crawl) | Dataset apartments | Median price per m² (dataset) | Difference |
 |---|---|---|---|---|---|
 {audit_rows}
 
-- **نيو كايرو ومصر الجديدة متطابقين تقريبًا** ({audit['areas'][2]['difference_pct']:+.0f}% و{audit['areas'][3]['difference_pct']:+.0f}%)، وده أقوى دليل إن الأرقام سليمة.
-- **الشيخ زايد فيها فرق كبير** ({audit['areas'][0]['difference_pct']:+.0f}%): جمعنا بيسمي المنطقة "الشيخ زايد" وبيخلط شقق قديمة مع كمبوندات، والداتاسيت بيفصل "Sheikh Zayed Compounds" كمنطقة لوحدها فيها الشقق الغالية. يعني الفرق سببه طريقة تقسيم المناطق مش السوق.
-- الفروق التانية صغيرة العدد (مدينة نصر 8 شقق عندنا، الشروق 5)، فمش دليل على حاجة.
+- **New Cairo and Heliopolis agree almost exactly** ({audit['areas'][2]['difference_pct']:+.0f}% and {audit['areas'][3]['difference_pct']:+.0f}%), which is the strongest evidence the numbers are sound.
+- **Sheikh Zayed differs a lot** ({audit['areas'][0]['difference_pct']:+.0f}%): my crawl labels the area "Sheikh Zayed" and mixes older apartments with compounds, while the dataset keeps "Sheikh Zayed Compounds" as its own area containing the expensive apartments. The gap comes from how areas are drawn, not from the market.
+- The other differences rest on small counts (Nasr City 8 apartments in my crawl, Shorouk 5), so they prove nothing.
 
-**فحص تاني مستقل:** داتاسيت Bayut من يناير 2025 ({bayut['clean_rows']:,} شقة بعد التنظيف) بيدي وسيط سعر متر {f(bayut['median_ppm2'])} جنيه ووسيط مساحة {bayut['median_size']} م²، مقابل {f(stats['median_ppm2'])} جنيه و{round(stats['median_size'])} م² عندنا في مارس 2026. نفس المستوى تقريبًا، والفرق البسيط متوقع مع فرق سنة كاملة وموقع مختلف.
+**Second independent check:** the Bayut dataset from January 2025 ({bayut['clean_rows']:,} apartments after cleaning) gives a median price per m² of EGP {f(bayut['median_ppm2'])} and a median size of {bayut['median_size']} m², against EGP {f(stats['median_ppm2'])} and {round(stats['median_size'])} m² here in March 2026. The same level, and the small difference is expected across a full year and different coverage.
 
-| المنطقة | شقق Bayut 2025 | وسيط سعر المتر |
+| Area | Bayut 2025 apartments | Median price per m² |
 |---|---|---|
 {bayut_rows}
 
-## القيود
-1. **أسعار طلب، مش صفقات.** داتاسيت Property Finder أسعار إعلانات، فيها هامش تفاوض مش مقاس.
-2. **الترخيص CC BY-NC-SA 4.0** يعني استخدام غير تجاري مع ذكر المصدر والمشاركة بنفس الترخيص. المشروع شخصي/بورتفوليو، ومفيش استخدام تجاري.
-3. **جمع في نقطة زمنية واحدة** (مارس 2026)، لكن فيه تاريخ إعلان لكل صف، فممكن تحليل الاتجاه لاحقًا.
-4. **المناطق غير متساوية:** بعض المناطق فيها آلاف الشقق، وبعضها عشرات. المناطق اللي فيها أقل من 8 شقق مش داخلة في النموذج.
-5. **سعر المتر في الداتاسيت مش محسوب من المطوّر**، إحنا اللي حسبناه (السعر ÷ المساحة)، وأي خطأ في المساحة بينتقل للسعر.
-6. **جمعنا الصغير (242) مش عينة عشوائية** من شبكة واحدة، فالمقارنة في قسم التدقيق استرشادية.
+## Limitations
+1. **Asking prices, not transactions.** The Property Finder data is asking prices with a negotiating margin that is not measured here.
+2. **Licence CC BY-NC-SA 4.0**, meaning non-commercial use with attribution and share-alike. This is a personal portfolio project with no commercial use.
+3. **One point in time** (March 2026), though every row carries a listing date, so a trend analysis is possible later.
+4. **Areas are uneven:** some hold thousands of apartments and some a few dozen. Areas with fewer than 8 apartments are not in the model.
+5. **Price per m² in the dataset is not the developer's own figure**; I computed it (price ÷ size), so any error in size carries into the price.
+6. **My small crawl (242) is not a random sample** from a single network, so the audit comparison is indicative.
 
-## الملفات
-- `data/clean_apartments.csv` - البيانات النظيفة ({n:,} صف).
-- `data/cleaning_log.json` - خطوات التنظيف بأرقامها.
-- `data/audit_remax_crawl.csv` - جمعنا الصغير (242 صف) محفوظ للمقارنة.
-- `reports/audit_vs_crawl.json` و`reports/audit_bayut_2025.json` - أرقام التدقيق.
-- `charts/` - الرسوم. `web/index.html` - الداشبورد. `powerbi/` - ملفات Power BI ودليل البناء.
-- `src/` - الكود كله (الجمع، التنظيف، التحليل، النموذج، التوليد).
+## Files
+- `data/clean_apartments.csv` - the clean data ({n:,} rows).
+- `data/cleaning_log.json` - the cleaning steps with their row counts.
+- `data/audit_remax_crawl.csv` - my small crawl (242 rows), kept for the comparison.
+- `reports/audit_vs_crawl.json` and `reports/audit_bayut_2025.json` - the audit numbers.
+- `charts/` - the charts. `web/index.html` - the dashboard. `powerbi/` - Power BI files and the build guide.
+- `src/` - all the code (collection, cleaning, analysis, model, generation).
 """
 
 os.makedirs(os.path.join(BASE, "reports"), exist_ok=True)
-open(os.path.join(BASE, "reports/report_ar.md"), "w", encoding="utf-8").write(report)
+open(os.path.join(BASE, "reports/report.md"), "w", encoding="utf-8").write(report)
 
-guide = f"""# دليل بناء داشبورد Power BI
+guide = f"""# Power BI dashboard build guide
 
-الملفات: `eg_apartments_fact.csv` ({n:,} صف) و`eg_apartments_dim_area.csv` ({len(areas)} منطقة). الملفين UTF-8.
+Files: `eg_apartments_fact.csv` ({n:,} rows) and `eg_apartments_dim_area.csv` ({len(areas)} areas). Both are UTF-8.
 
-## 1) الاستيراد
-1. Power BI Desktop → **Get data** → **Text/CSV** → `eg_apartments_fact.csv` → **Load**.
-2. كرر مع `eg_apartments_dim_area.csv`.
-3. في **Model view**: اسحب `dim_area[area]` على `fact[area]` → علاقة **One to many** من dim إلى fact.
+## 1) Import
+1. Power BI Desktop -> **Get data** -> **Text/CSV** -> `eg_apartments_fact.csv` -> **Load**.
+2. Repeat with `eg_apartments_dim_area.csv`.
+3. In **Model view**, drag `dim_area[area]` onto `fact[area]` -> a **one to many** relationship from dim to fact.
 
-## 2) تنسيق الأعمدة
-- `price_egp`, `price_per_m2`: Decimal number، منزلتين.
+## 2) Column formatting
+- `price_egp`, `price_per_m2`: Decimal number, two places.
 - `size_m2`, `bedrooms`, `bathrooms`: Whole number.
 - `collected_date`: Date.
-- `is_compound`, `is_new_city`: Whole number (0/1) كفلاتر.
+- `is_compound`, `is_new_city`: Whole number (0/1) for filters.
 - `url`: Web URL.
 
-## 3) المقاييس
+## 3) Measures
 ```DAX
-عدد الشقق = COUNTROWS ( fact )
+Apartments = COUNTROWS ( fact )
 
-وسيط سعر المتر = MEDIAN ( fact[price_per_m2] )
+Median price per m2 = MEDIAN ( fact[price_per_m2] )
 
-متوسط سعر المتر = AVERAGE ( fact[price_per_m2] )
+Average price per m2 = AVERAGE ( fact[price_per_m2] )
 
-وسيط سعر الشقة = MEDIAN ( fact[price_egp] )
+Median apartment price = MEDIAN ( fact[price_egp] )
 
-وسيط المساحة = MEDIAN ( fact[size_m2] )
+Median size = MEDIAN ( fact[size_m2] )
 
-نسبة الشقق في كمبوند =
+Share of apartments in a compound =
 DIVIDE ( CALCULATE ( COUNTROWS ( fact ), fact[is_compound] = 1 ), COUNTROWS ( fact ) )
 
-سعر المتر داخل كمبوند = CALCULATE ( [وسيط سعر المتر], fact[is_compound] = 1 )
+Price per m2 inside a compound = CALCULATE ( [Median price per m2], fact[is_compound] = 1 )
 
-سعر المتر برة الكمبوند = CALCULATE ( [وسيط سعر المتر], fact[is_compound] = 0 )
+Price per m2 outside a compound = CALCULATE ( [Median price per m2], fact[is_compound] = 0 )
 
-علاوة الكمبوند % =
-DIVIDE ( [سعر المتر داخل كمبوند] - [سعر المتر برة الكمبوند], [سعر المتر برة الكمبوند] )
+Compound premium % =
+DIVIDE ( [Price per m2 inside a compound] - [Price per m2 outside a compound], [Price per m2 outside a compound] )
 
-فارق عن وسيط المنطقة % =
-DIVIDE ( [وسيط سعر المتر], CALCULATE ( [وسيط سعر المتر], ALLEXCEPT ( fact, fact[area] ) ) ) - 1
+Gap to the area median % =
+DIVIDE ( [Median price per m2], CALCULATE ( [Median price per m2], ALLEXCEPT ( fact, fact[area] ) ) ) - 1
 
-سعر تقديري لشقة 150 م² = [وسيط سعر المتر] * 150
+Estimated price for a 150 m2 apartment = [Median price per m2] * 150
 ```
 
-## 4) الرسوم المطلوبة
-| # | النوع | الحقول | العنوان |
+## 4) The ten visuals
+| # | Type | Fields | Title |
 |---|---|---|---|
-| 1-4 | Cards | `[عدد الشقق]`, `[وسيط سعر المتر]`, `[وسيط سعر الشقة]`, `[نسبة الشقق في كمبوند]` | المؤشرات |
-| 5 | Clustered bar أفقي | Axis: `dim_area[area]` (Top N 12 بالفلتر) / Values: `[وسيط سعر المتر]` | أغلى المناطق |
-| 6 | Scatter | X: `fact[size_m2]` / Y: `fact[price_egp]` / Details: `fact[listing_id]` | السعر مع المساحة |
-| 7 | Column | Axis: `fact[is_compound]` / Values: `[وسيط سعر المتر]` | كمبوند مقابل مستقل |
-| 8 | Histogram | Axis: `fact[price_per_m2]` (Buckets) / Values: `[عدد الشقق]` | توزيع سعر المتر |
-| 9 | Table | `fact[area]`, `[عدد الشقق]`, `[وسيط سعر المتر]`, `[فارق عن وسيط المنطقة %]` | أغلى المناطق |
-| 10 | Slicers | `dim_area[area]`, `fact[is_compound]`, `fact[size_m2]` | الفلاتر |
+| 1-4 | Cards | `[Apartments]`, `[Median price per m2]`, `[Median apartment price]`, `[Share of apartments in a compound]` | Key figures |
+| 5 | Clustered bar (horizontal) | Axis: `dim_area[area]` (Top N 12 filter) / Values: `[Median price per m2]` | Most expensive areas |
+| 6 | Scatter | X: `fact[size_m2]` / Y: `fact[price_egp]` / Details: `fact[listing_id]` | Price against size |
+| 7 | Column | Axis: `fact[is_compound]` / Values: `[Median price per m2]` | Compound against standalone |
+| 8 | Histogram | Axis: `fact[price_per_m2]` (Buckets) / Values: `[Apartments]` | Price per m² distribution |
+| 9 | Table | `fact[area]`, `[Apartments]`, `[Median price per m2]`, `[Gap to the area median %]` | Priciest against the sample |
+| 10 | Slicers | `dim_area[area]`, `fact[is_compound]`, `fact[size_m2]` | Filters |
 
-## 5) اللمسات الأخيرة
-- **View → Page view → Right to left**.
-- Cards: Display units = None، منازل = 0.
-- الرسم 5: Data labels On وترتيب تنازلي.
-- الرسم 9: تنسيق شرطي على `[فارق عن وسيط المنطقة %]`.
-- احفظ كـ `eg_apartments_dashboard.pbix`.
+## 5) Final touches
+- Cards: Display units = None, decimals = 0.
+- Visual 5: Data labels on, sorted descending.
+- Visual 9: conditional formatting on `[Gap to the area median %]`.
+- Save as `eg_apartments_dashboard.pbix`.
 
-## 6) الأرقام للمراجعة
-- عدد الشقق: **{n:,}**
-- وسيط سعر المتر: **{f(stats['median_ppm2'])} جنيه**
-- وسيط سعر الشقة: **{f(stats['median_price'])} جنيه**
-- نسبة الكمبوند: **{round(comp['compound']['n'] / n * 100)}%**
+## 6) Numbers to check against
+- Apartments: **{n:,}**
+- Median price per m²: **EGP {f(stats['median_ppm2'])}**
+- Median apartment price: **EGP {f(stats['median_price'])}**
+- Share in a compound: **{round(comp['compound']['n'] / n * 100)}%**
 
-لو الأرقام مختلفة، العلاقة بين الجدولين أو الفلتر مش مظبوط.
+If your figures differ, the relationship between the two tables or a filter is off.
 """
-open(os.path.join(BASE, "powerbi/build_guide_ar.md"), "w", encoding="utf-8").write(guide)
+open(os.path.join(BASE, "powerbi/build_guide.md"), "w", encoding="utf-8").write(guide)
 print("report", len(report), "guide", len(guide))

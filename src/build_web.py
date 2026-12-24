@@ -6,7 +6,7 @@ import csv
 import json
 import os
 
-BASE = "/workspace/eg-housing"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rows = []
 with open(os.path.join(BASE, "data/clean_apartments.csv"), encoding="utf-8") as f:
     for r in csv.DictReader(f):
@@ -25,7 +25,7 @@ model = json.load(open(os.path.join(BASE, "data/model_web.json")))
 stats = json.load(open(os.path.join(BASE, "reports/stats.json")))
 payload = {
     "generated": "2026-12-22",
-    "source": "remax.com.eg",
+    "source": "kaggle:waddahali/real-estate-listings",
     "listings": rows,
     "model": model,
     "stats": {

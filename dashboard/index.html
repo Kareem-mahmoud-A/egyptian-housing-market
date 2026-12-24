@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أسعار شقق القاهرة الكبرى - تحليل سوق ديسمبر 2026</title>
+<title>Greater Cairo apartment prices - market analysis, December 2026</title>
 <style>
   :root{
     --bg:#f6f4ef; --card:#ffffff; --ink:#1d2a24; --muted:#6b7770; --line:#e2ded4;
@@ -11,7 +11,7 @@
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
-       font-family:"Segoe UI","Noto Kufi Arabic","Tahoma",system-ui,sans-serif;line-height:1.55}
+       font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55}
   header{padding:26px 18px 10px;max-width:1180px;margin:0 auto}
   h1{font-size:clamp(20px,3.4vw,30px);margin:0 0 6px;font-weight:700}
   .sub{color:var(--muted);font-size:14px;margin:0}
@@ -19,7 +19,7 @@
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .kpi .lbl{font-size:12.5px;color:var(--muted)}
-  .kpi .val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+  .kpi .val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
   .kpi .val small{font-size:12px;font-weight:400;color:var(--muted)}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
   .panel h2{font-size:16px;margin:0 0 4px}
@@ -31,7 +31,7 @@
   .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   label.field{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
   input[type=range]{width:100%;accent-color:var(--accent)}
-  .rowval{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+  .rowval{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
   .grid2{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
   .chartbox{position:relative;height:300px}
@@ -41,8 +41,8 @@
   select,input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;
       background:#fbfaf6;font:inherit;font-size:14px;color:var(--ink)}
   .out{background:#f0f6f2;border:1px solid #cfe3d7;border-radius:12px;padding:14px 16px;margin-top:14px}
-  .out .big{font-size:26px;font-weight:700;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-  .out .band{font-size:15px;color:#3d5a49;direction:ltr;text-align:right}
+  .out .big{font-size:26px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .out .band{font-size:15px;color:#3d5a49;text-align:right}
   .out .err{font-size:12.5px;color:var(--muted);margin-top:6px}
   footer{max-width:1180px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:12.5px}
   footer a{color:var(--accent)}
@@ -52,91 +52,91 @@
 </head>
 <body>
 <header>
-  <h1>سوق شقق القاهرة الكبرى: أسعار الطلب في ديسمبر 2026</h1>
-  <p class="sub">تحليل <span id="nTotal">0</span> شقة معروضة للبيع في القاهرة والجيزة والقليوبية، من بيانات Property Finder مصر (مارس 2026) عبر Kaggle، ترخيص CC BY-NC-SA 4.0.</p>
+  <h1>Greater Cairo apartments: asking prices in December 2026</h1>
+  <p class="sub">An analysis of <span id="nTotal">0</span> apartments for sale in Cairo, Giza and Qalyubia, from Property Finder Egypt data (March 2026) via Kaggle, licence CC BY-NC-SA 4.0. They sit across 236 areas, of which 99 hold five or more listings.</p>
 </header>
 
 <main>
-  <section class="kpis" aria-label="المؤشرات">
-    <div class="kpi"><div class="lbl">عدد الشقق بعد الفلاتر</div><div class="val" id="kN">-</div></div>
-    <div class="kpi"><div class="lbl">وسيط سعر الشقة</div><div class="val" id="kPrice">-</div></div>
-    <div class="kpi"><div class="lbl">وسيط سعر المتر</div><div class="val" id="kPpm2">-</div></div>
-    <div class="kpi"><div class="lbl">وسيط المساحة</div><div class="val" id="kSize">-</div></div>
+  <section class="kpis" aria-label="Key figures">
+    <div class="kpi"><div class="lbl">Apartments after filters</div><div class="val" id="kN">-</div></div>
+    <div class="kpi"><div class="lbl">Median apartment price</div><div class="val" id="kPrice">-</div></div>
+    <div class="kpi"><div class="lbl">Median price per m²</div><div class="val" id="kPpm2">-</div></div>
+    <div class="kpi"><div class="lbl">Median size</div><div class="val" id="kSize">-</div></div>
   </section>
 
   <section class="panel">
-    <h2>الفلاتر</h2>
-    <p class="hint">اختار المناطق والمساحة والسعر وعدد الغرف. كل الأرقام والرسوم تتغير معاك.</p>
+    <h2>Filters</h2>
+    <p class="hint">Pick areas, size, price and bedrooms. Every figure and chart follows.</p>
     <div class="filters">
       <div>
-        <label class="field">المنطقة</label>
+        <label class="field">Area</label>
         <div class="chips" id="areaChips"></div>
       </div>
       <div>
-        <label class="field">المساحة (متر مربع)</label>
+        <label class="field">Size (square metres)</label>
         <input type="range" id="sizeMin" min="25" max="800" step="5" value="25">
         <input type="range" id="sizeMax" min="25" max="800" step="5" value="800">
-        <div class="rowval"><span id="sizeLabel">25 - 800</span> م²</div>
+        <div class="rowval"><span id="sizeLabel">25 - 800</span> m²</div>
       </div>
       <div>
-        <label class="field">السعر (مليون جنيه)</label>
+        <label class="field">Price (EGP million)</label>
         <input type="range" id="priceMax" min="1" max="60" step="0.5" value="60">
-        <div class="rowval">حتى <span id="priceLabel">60</span> مليون</div>
+        <div class="rowval">up to <span id="priceLabel">60</span> million</div>
       </div>
     </div>
   </section>
 
   <section class="grid2">
     <div class="panel">
-      <h2>وسيط سعر المتر لكل منطقة</h2>
-      <p class="hint">المناطق اللي فيها 3 شقق أو أكثر بعد الفلترة.</p>
+      <h2>Median price per m² by area</h2>
+      <p class="hint">Areas with 3 or more apartments after filtering.</p>
       <div class="chartbox tall"><canvas id="cArea"></canvas></div>
     </div>
     <div class="panel">
-      <h2>السعر مع المساحة</h2>
-      <p class="hint">كل نقطة شقة. الخط = اتجاه عام، مش تنبؤ.</p>
+      <h2>Price against size</h2>
+      <p class="hint">One dot per apartment. The line is the general direction, not a forecast.</p>
       <div class="chartbox tall"><canvas id="cScatter"></canvas></div>
     </div>
   </section>
 
   <section class="grid2">
     <div class="panel">
-      <h2>توزيع سعر المتر</h2>
-      <p class="hint">كل عمود = مدى سعري، وارتفاعه عدد الشقق.</p>
+      <h2>Price per m² distribution</h2>
+      <p class="hint">Each bar is a price band; its height is the number of apartments.</p>
       <div class="chartbox"><canvas id="cHist"></canvas></div>
     </div>
     <div class="panel">
-      <h2>داخل كمبوند مقابل شقة مستقلة</h2>
-      <p class="hint">وسيط سعر المتر في الحالتين.</p>
+      <h2>Inside a compound versus standalone</h2>
+      <p class="hint">Median price per m² in each case.</p>
       <div class="chartbox"><canvas id="cComp"></canvas></div>
     </div>
   </section>
 
   <section class="panel">
-    <h2>تقدير سعر شقة</h2>
-    <p class="hint">النموذج بيدّي سعر المتر المتوقع، وبعدها نضربه في المساحة. النطاق مبني على خطأ النموذج الحقيقي على بيانات ما شافهاش.</p>
+    <h2>Estimate an apartment's price</h2>
+    <p class="hint">The model gives the expected price per m², which we multiply by the size. The range comes from the model's real error on data it has not seen.</p>
     <div class="est">
       <div>
-        <label class="field" for="estArea">المنطقة</label>
+        <label class="field" for="estArea">Area</label>
         <select id="estArea"></select>
       </div>
       <div>
-        <label class="field" for="estSize">المساحة (م²)</label>
+        <label class="field" for="estSize">Size (m²)</label>
         <input type="number" id="estSize" min="30" max="800" step="5" value="150">
       </div>
       <div>
-        <label class="field" for="estBeds">غرف النوم</label>
+        <label class="field" for="estBeds">Bedrooms</label>
         <select id="estBeds">
           <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
         </select>
       </div>
       <div>
-        <label class="field" for="estComp">داخل كمبوند</label>
-        <select id="estComp"><option value="0">لأ</option><option value="1">أيوه</option></select>
+        <label class="field" for="estComp">Inside a compound</label>
+        <select id="estComp"><option value="0">No</option><option value="1">Yes</option></select>
       </div>
     </div>
     <div class="out">
-      <div class="lbl note">السعر المتوقع</div>
+      <div class="lbl note">Estimated price</div>
       <div class="big" id="estPrice">-</div>
       <div class="band" id="estBand">-</div>
       <div class="err" id="estErr">-</div>
@@ -144,8 +144,8 @@
   </section>
 
   <footer>
-    <p><span class="tag">المصدر</span> remax.com.eg - إعلانات معروضة للبيع، تم جمعها 22 ديسمبر 2026 باحترام robots.txt وبدون حسابات.</p>
-    <p>الأسعار أسعار طلب مش أسعار بيع فعلي. العينة 223 شقة من 11 مكتب، فالأرقام وصف للعينة دي مش للسوق كله. التفاصيل والكود في الريبو.</p>
+    <p><span class="tag">Source</span> Property Finder Egypt via Kaggle, 39,713 listings from March 2026, cleaned to 6,937 apartments for sale, licence CC BY-NC-SA 4.0.</p>
+    <p>These are asking prices, not completed sales. The estimator is calibrated on the same sample, so read it as a comparison against the market, not a valuation. Details and code are in the repo.</p>
   </footer>
 </main>
 
@@ -167,7 +167,7 @@ const selected = new Set(allAreas);
 const chips = document.getElementById('areaChips');
 const resetBtn = document.createElement('button');
 resetBtn.className = 'chip'; resetBtn.type = 'button';
-resetBtn.textContent = 'كل المناطق (' + allAreas.length + ')';
+resetBtn.textContent = 'All areas (' + allAreas.length + ')';
 resetBtn.onclick = () => {
   allAreas.forEach(a => selected.add(a));
   [...chips.querySelectorAll('button.chip')].forEach(b => { if (b !== resetBtn) b.setAttribute('aria-pressed', 'true'); });
@@ -218,44 +218,49 @@ const C1 = css.getPropertyValue('--accent').trim();
 const C2 = css.getPropertyValue('--accent2').trim();
 const C3 = css.getPropertyValue('--accent3').trim();
 
-Chart.defaults.font.family = '"Segoe UI","Noto Kufi Arabic",Tahoma,sans-serif';
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
 Chart.defaults.color = '#4a5750';
 
 const optBase = {responsive:true, maintainAspectRatio:false,
-  plugins:{legend:{display:false}, tooltip:{rtl:true, textDirection:'rtl'}},
+  plugins:{legend:{display:false}, tooltip:{}},
   scales:{x:{grid:{display:false}}, y:{grid:{color:'#ece8df'}}}};
 
 const chArea = new Chart(document.getElementById('cArea'), {
   type:'bar',
   data:{labels:[], datasets:[{data:[], backgroundColor:C1, borderRadius:4}]},
-  options:{...optBase, indexAxis:'y', plugins:{...optBase.plugins,
-    tooltip:{callbacks:{label:c => fmt(c.parsed.x) + ' جنيه/م²'}}}}
+  options:{...optBase, indexAxis:'y',
+    plugins:{...optBase.plugins, tooltip:{callbacks:{label:c => fmt(c.parsed.x) + ' EGP/m²'}}},
+    scales:{
+      x:{grid:{display:false}, ticks:{callback:v => v >= 1000 ? (v/1000) + 'k' : v}},
+      y:{grid:{display:false}, ticks:{autoSkip:false, font:{size:11},
+          callback:function(v){const l=this.getLabelForValue(v); return l.length > 18 ? l.slice(0,17) + '…' : l;}}}
+    }}
 });
 
 const chScatter = new Chart(document.getElementById('cScatter'), {
   type:'scatter',
   data:{datasets:[
-    {label:'شقق', data:[], backgroundColor:'rgba(60,110,154,.45)', pointRadius:3},
-    {label:'اتجاه', data:[], type:'line', borderColor:C2, pointRadius:0, borderWidth:2, fill:false}
+    {label:'Apartments', data:[], backgroundColor:'rgba(60,110,154,.45)', pointRadius:3},
+    {label:'Direction', data:[], type:'line', borderColor:C2, pointRadius:0, borderWidth:2, fill:false}
   ]},
   options:{...optBase, plugins:{legend:{display:false}, tooltip:{callbacks:{
-      label:c => c.datasetIndex === 0 ? `${c.parsed.x} م² - ${mln(c.parsed.y)} جنيه` : ''}}},
-    scales:{x:{title:{display:true,text:'المساحة (م²)'}, grid:{display:false}},
-            y:{title:{display:true,text:'السعر (مليون جنيه)'}, grid:{color:'#ece8df'}}}}
+      label:c => c.datasetIndex === 0 ? `${c.parsed.x} m² - ${mln(c.parsed.y)} EGP` : ''}}},
+    scales:{x:{title:{display:true,text:'Size (m²)'}, grid:{display:false}},
+            y:{title:{display:true,text:'Price (EGP million)'}, grid:{color:'#ece8df'}}}}
 });
 
 const chHist = new Chart(document.getElementById('cHist'), {
   type:'bar',
   data:{labels:[], datasets:[{data:[], backgroundColor:C3, borderRadius:3}]},
   options:{...optBase, plugins:{...optBase.plugins,
-    tooltip:{callbacks:{label:c => c.parsed.y + ' شقة'}}}}
+    tooltip:{callbacks:{label:c => c.parsed.y + ' apartments'}}}}
 });
 
 const chComp = new Chart(document.getElementById('cComp'), {
   type:'bar',
-  data:{labels:['داخل كمبوند','مستقلة'], datasets:[{data:[], backgroundColor:[C1,'#9aa5b1'], borderRadius:5}]},
+  data:{labels:['Inside a compound','Standalone'], datasets:[{data:[], backgroundColor:[C1,'#9aa5b1'], borderRadius:5}]},
   options:{...optBase, plugins:{...optBase.plugins,
-    tooltip:{callbacks:{label:c => fmt(c.parsed.y) + ' جنيه/م²'}}}}
+    tooltip:{callbacks:{label:c => fmt(c.parsed.y) + ' EGP/m²'}}}}
 });
 
 function trend(points){
@@ -276,9 +281,9 @@ function render(){
   const rows = filtered();
 
   document.getElementById('kN').textContent = fmt(rows.length);
-  document.getElementById('kPrice').innerHTML = rows.length ? mln(median(rows.map(r=>r.p))) + ' <small>جنيه</small>' : '-';
-  document.getElementById('kPpm2').innerHTML = rows.length ? fmt(Math.round(median(rows.map(r=>r.p/r.s)))) + ' <small>جنيه/م²</small>' : '-';
-  document.getElementById('kSize').innerHTML = rows.length ? fmt(Math.round(median(rows.map(r=>r.s)))) + ' <small>م²</small>' : '-';
+  document.getElementById('kPrice').innerHTML = rows.length ? mln(median(rows.map(r=>r.p))) + ' <small>EGP</small>' : '-';
+  document.getElementById('kPpm2').innerHTML = rows.length ? fmt(Math.round(median(rows.map(r=>r.p/r.s)))) + ' <small>EGP/m²</small>' : '-';
+  document.getElementById('kSize').innerHTML = rows.length ? fmt(Math.round(median(rows.map(r=>r.s)))) + ' <small>m²</small>' : '-';
 
   const byArea = {};
   rows.forEach(r => (byArea[r.a] = byArea[r.a] || []).push(r.p/r.s));
@@ -336,10 +341,10 @@ function estimate(){
   const price = ppm2 * s;
   const band = M.error.median_ape/100;
   const lo = price*(1-band), hi = price*(1+band);
-  document.getElementById('estPrice').textContent = mln(price) + ' جنيه';
-  document.getElementById('estBand').textContent = `النطاق المتوقع: ${mln(lo)} - ${mln(hi)} جنيه (${fmt(Math.round(ppm2))} جنيه/م²)`;
+  document.getElementById('estPrice').textContent = mln(price) + ' EGP';
+  document.getElementById('estBand').textContent = `Likely range: ${mln(lo)} - ${mln(hi)} EGP (${fmt(Math.round(ppm2))} EGP/m²)`;
   document.getElementById('estErr').textContent =
-    `خطأ النموذج على بيانات ما شافهاش (41 شقة): وسيط الخطأ ${M.error.median_ape}% ومتوسط الخطأ المطلق ${fmt(M.error.mae_ppm2)} جنيه/م². للمقارنة، وسيط سعر المتر للمنطقة لوحده خطأه ${M.baseline.median_ape}%. العينة ${D.stats.n} شقة، فالرقم تقدير مش سعر.`;
+    `Model error on data it has not seen (1,307 apartments): median error ${M.error.median_ape}% and mean absolute error ${fmt(M.error.mae_ppm2)} EGP/m². For comparison, the area's median price per m² alone has a median error of ${M.baseline.median_ape}%. The sample is ${fmt(D.stats.n)} apartments, so this is an estimate, not a price.`;
 }
 [estArea, estSize, estBeds, estComp].forEach(el => el.addEventListener('input', estimate));
 

@@ -1,135 +1,131 @@
-# سوق شقق القاهرة الكبرى — تحليل أسعار الطلب (2026)
+# Greater Cairo apartment market — asking prices (2026)
 
-مشروع تحليل بيانات على **6,937 شقة للبيع** في القاهرة الكبرى، مبني على أكبر داتاسيت إعلانات عقارية مصري حقيقي متاح (39,713 إعلان من Property Finder مصر)، ومعه **تدقيق مستقل** على 242 شقة جمعتها بنفسي من موقع RE/MAX مصر، وفحص تاني على 26,372 شقة من Bayut (2025).
+A data analysis of **6,937 apartments for sale** in Greater Cairo, built on the largest recent listing-level Egyptian dataset available (39,713 Property Finder Egypt listings), together with an **independent audit** on 242 apartments I collected myself from RE/MAX Egypt and a second check on 26,372 apartments from Bayut (2025).
 
-![لوحة الأسعار: الفلاتر ووسيط سعر المتر لكل منطقة.](https://kareem-mahmoud-a.github.io/shot-housing.png)
+![The price dashboard: filters and median price per square metre by area.](https://kareem-mahmoud-a.github.io/shot-housing.png)
 
-*لوحة الأسعار التفاعلية.*
+*The interactive price dashboard.*
 
-**الداشبورد التفاعلي:** افتح `dashboard/index.html` (أو `web/index.html`). شغال من غير سيرفر، ومحتاج إنترنت لتحميل Chart.js من CDN.
+**Interactive dashboard:** open `dashboard/index.html` (or `web/index.html`). It runs with no server and needs internet only to load Chart.js from a CDN.
 
-## السؤال
-1. إيه وسيط سعر المتر لكل منطقة في القاهرة الكبرى؟
-2. إزاي السعر بيتغير مع المساحة؟
-3. الكمبوند والمدينة الجديدة بيفرقوا كام؟
-4. مين بيطلب سعر أعلى من وسيط منطقته بشكل مبالغ فيه؟
-5. نقدر نقدّر سعر المتر من المنطقة والمساحة والخصائص؟ وبأي دقة، وهل النموذج أحسن من "وسيط المنطقة"؟
+## The questions
+1. What is the median price per square metre in each Greater Cairo area?
+2. How does price change with size?
+3. How much do compounds and the new cities add?
+4. Who is asking far above their area's median?
+5. Can we estimate price per m² from area, size and features? How accurate is it, and does the model beat "the area median"?
 
-## النتائج الأساسية
-| المؤشر | القيمة |
+## Key results
+| Metric | Value |
 |---|---|
-| عدد الشقق (بعد التنظيف) | **6,937** |
-| عدد المناطق | **99** |
-| وسيط سعر المتر | **49,383 جنيه/م²** |
-| وسيط سعر الشقة | **7,000,000 جنيه** |
-| وسيط المساحة | **154 م²** |
+| Apartments (after cleaning) | **6,937** |
+| Areas | **236** distinct area labels, of which **99** hold 5 or more listings (those are the areas analysed) |
+| Median price per m² | **EGP 49,383/m²** |
+| Median apartment price | **EGP 7,000,000** |
+| Median size | **154 m²** |
 
-- **أغلى المناطق:** Uptown Cairo 98,000 جنيه/م² (n=59)، North Investors Area 96,113 (68)، New Zayed City 72,576 (231)، Hyde Park 71,034 (179)، Cairo Alexandria Desert Road 69,751 (70).
-- **سعر المتر بيقل مع المساحة:** 61,628 جنيه/م² للشقق أقل من 90 م²، 46,727 للشقق 130-180 م²، و45,317 للشقق 180-250 م².
-- **علاوة الكمبوند:** 53,121 مقابل 43,491 جنيه/م²، يعني **+22%**.
-- **المدن الجديدة أغلى بوضوح:** 53,500 مقابل 38,784 في القاهرة القديمة، **+38%**.
-- **26.6%** من الإعلانات بتطلب 25% أو أكتر فوق وسيط منطقتها، و**26%** بتطلب أقل بـ20%.
+- **Most expensive areas:** Uptown Cairo EGP 98,000/m² (n=59), North Investors Area 96,113 (68), New Zayed City 72,576 (231), Hyde Park 71,034 (179), Cairo Alexandria Desert Road 69,751 (70).
+- **Price per m² falls as size rises:** EGP 61,628/m² below 90 m², 46,727 at 130-180 m², 45,317 at 180-250 m².
+- **Compound premium:** 53,121 versus 43,491 EGP/m², i.e. **+22%**.
+- **New cities are clearly dearer:** 53,500 versus 38,784 in old Cairo, **+38%**.
+- **26.6%** of listings ask 25% or more above their area's median, and **26%** ask 20% or more below it.
 
-## البيانات: المصدر والاختيار
-راجعنا ستة داتاسيتات مصرية على Kaggle واتأكدنا من كل واحد من برّه (عدد الصفوف، الأعمدة، آخر تحديث، الترخيص، والمصدر):
+## The data: source and selection
+I reviewed six Egyptian datasets on Kaggle and checked each one from outside (row count, columns, last update, licence and where the data came from):
 
-| الداتاسيت | الصفوف | الأعمدة | التحديث | الترخيص | الحكم |
+| Dataset | Rows | Columns | Updated | Licence | Verdict |
 |---|---|---|---|---|---|
-| **waddahali/real-estate-listings** | **39,713** | 53 | مارس 2026 | CC BY-NC-SA 4.0 | **مختار** |
-| hassankhaled21/egyptian-real-estate-listings | ~20,000 | 11 | أغسطس 2025 | CC BY-SA 4.0 | أصغر وأقدم |
-| ameribrahim/real-estate-bayot-egypt | 50,000 | 10 | يناير 2025 | MIT | أكبر صفوفًا، أقدم بسنتين، بدون هيكل مواقع أو تواريخ |
-| abdelwahabkamal/egypt-housing-prices | ~54,000 | 8 | 2021 | CC0 | أقدم بكتير، OLX، إيجار وبيع مخلوطين |
-| mohamedebrahim88/greater-cairo-real-estate-prices | 5,578 | 12 | ديسمبر 2025 | CC BY 4.0 | أصغر ومنظّف مسبقًا |
-| zaherelsiddik/egypt-real-estate-prices-compounds-2026 | 1,000 + 97 | — | نوفمبر 2026 | — | صغير جدًا |
+| **waddahali/real-estate-listings** | **39,713** | 53 | March 2026 | CC BY-NC-SA 4.0 | **chosen** |
+| hassankhaled21/egyptian-real-estate-listings | ~20,000 | 11 | August 2025 | CC BY-SA 4.0 | smaller and older |
+| ameribrahim/real-estate-bayot-egypt | 50,000 | 10 | January 2025 | MIT | more rows, two years older, no site hierarchy and no dates |
+| abdelwahabkamal/egypt-housing-prices | ~54,000 | 8 | 2021 | CC0 | much older, OLX, rent and sale mixed together |
+| mohamedebrahim88/greater-cairo-real-estate-prices | 5,578 | 12 | December 2025 | CC BY 4.0 | smaller and pre-cleaned |
+| zaherelsiddik/egypt-real-estate-prices-compounds-2026 | 1,000 + 97 | — | November 2026 | — | very small |
 
-- **المختار:** Egypt Real Estate Data 2026 (Waddah Ali)، 39,713 إعلان من Property Finder مصر، مارس 2026، 53 عمود، إحداثيات لكل إعلان، هيكل مواقع (مدينة → حي → منطقة فرعية → كمبوند)، تواريخ إعلان من 2024-05 إلى 2026-03.
-- **الترخيص:** CC BY-NC-SA 4.0 — استخدام غير تجاري مع ذكر المصدر. المشروع بورتفوليو شخصي، ومفيش استخدام تجاري.
-- **ليه مش الأكبر:** داتاسيت Bayut أكبر (50 ألف صف، 26,372 شقة بعد التنظيف) لكنه من يناير 2025 وأسماء مناطقه غير متسقة (كمبوندات في خانة المنطقة، ووسيط سعر متر في المعادي 194,444 جنيه وهو رقم غير معقول). استخدمناه كفحص مستقل، مش كأساس.
-- **جمعنا الصغير:** 242 شقة من RE/MAX مصر (كل إعلانات البيع في الموقع، ديسمبر 2026) محفوظة في `data/audit_remax_crawl.csv` ومستخدمة في قسم التدقيق.
+- **Chosen:** Egypt Real Estate Data 2026 (Waddah Ali), 39,713 listings from Property Finder Egypt, March 2026, 53 columns, coordinates on every listing, a site hierarchy (city → district → sub-area → compound) and listing dates from 2024-05 to 2026-03.
+- **Licence:** CC BY-NC-SA 4.0, non-commercial use with attribution. This is a personal portfolio project with no commercial use.
+- **Why not the biggest one:** the Bayut dataset is larger (50,000 rows, 26,372 apartments after cleaning) but it is from January 2025 and its area names are inconsistent (compound names sitting in the area column, and a median price per m² in Maadi of EGP 194,444, which is not credible). I used it as an independent check, not as the base.
+- **My own small crawl:** 242 apartments from RE/MAX Egypt (every sale listing on the site, December 2026), kept in `data/audit_remax_crawl.csv` and used in the audit section.
 
-## التنظيف
-| الخطوة | الصفوف |
+## Cleaning
+| Step | Rows |
 |---|---|
-| البيانات الخام | 39,713 |
-| إعلانات البيع فقط | 19,803 |
-| شقق واستوديوهات فقط | 10,509 |
-| سعر ومساحة رقميين | 10,509 |
-| القاهرة والجيزة والقليوبية | 9,078 |
-| استبعاد القيم غير المنطقية (مساحة 25-400 م²، سعر متر 4,000-250,000) | 8,215 (اتشال 863) |
-| حذف التكرار | **6,937** (اتشال 1,278) |
+| Raw data | 39,713 |
+| Sale listings only | 19,803 |
+| Apartments and studios only | 10,509 |
+| With a numeric price and size | 10,509 |
+| Cairo, Giza and Qalyubia | 9,078 |
+| Plausibility bounds (size 25-400 m², price per m² 4,000-250,000) | 8,215 (863 dropped) |
+| Duplicates removed | **6,937** (1,278 dropped) |
 
-كل خطوة وعددها في `data/cleaning_log.json`.
+Every step and its row count is in `data/cleaning_log.json`.
 
-## النموذج
-- **الطريقة:** ريدج على `log(سعر المتر)` بمتغيرات: المنطقة، لوغاريتم المساحة، غرف النوم، الحمامات، وهل داخل كمبوند. بعدها معايرة لكل منطقة بحيث التقدير عند وسيط مساحة المنطقة يساوي وسيط سعر المتر فيها.
-- **التقييم:** 80/20 (5,227 تدريب / 1,307 اختبار) + 5-fold CV لاختيار alpha.
-- **على بيانات ما شافهاش:** وسيط الخطأ **23.3%**، متوسط الخطأ المطلق **16,983 جنيه/م²**، ووسيط الخطأ المطلق **11,859 جنيه/م²**.
-- **الأساس (وسيط سعر متر المنطقة لوحده):** وسيط خطأ **23.5%** ومتوسط خطأ مطلق **17,513 جنيه/م²**.
-- **القراءة الصريحة:** الفرق بين النموذج والأساس **ضئيل** (23.3% مقابل 23.5%). على 6,937 شقة، **الموقع لوحده بيفسر أغلب سعر المتر**، والمساحة والكمبوند بيضيفوا هامش صغير. ده استنتاج مهم، مش عيب في الكود: أي حد بيقول إن موديل بيتوقع أسعار عقارات بدقة عالية في القاهرة بيبالغ.
-- **اللي بيحرك السعر:** +10% في المساحة = ‏-2.4% في سعر المتر؛ الكمبوند +44.8% بعد التحكم في المنطقة (الفرق الخام +22%).
-- **لشقة 150 م²:** متوسط خطأ التقدير حوالي **2.55 مليون جنيه**، فالداشبورد بيعرض نطاق مش رقم واحد.
+## The model
+- **Method:** ridge regression on `log(price per m²)` with area, log size, bedrooms, bathrooms and an in-compound flag. Each area is then calibrated so the estimate at that area's median size equals its observed median price per m².
+- **Evaluation:** 80/20 split (5,227 train / 1,307 test) plus 5-fold CV to pick alpha.
+- **On data it has not seen:** median error **23.3%**, mean absolute error **EGP 16,983/m²**, median absolute error **EGP 11,859/m²**.
+- **Baseline (the area's median price per m² on its own):** median error **23.5%** and mean absolute error **EGP 17,513/m²**.
+- **The honest reading:** the gap between the model and the baseline is **small** (23.3% versus 23.5%). Across 6,937 apartments, **location on its own explains most of the price per m²**, and size and compound add only a thin margin. That is a finding, not a flaw in the code: anyone claiming a model that predicts Cairo property prices to high accuracy is overstating it.
+- **What moves the price:** +10% in size gives **-2.4%** in price per m²; a compound adds **+44.8%** once area is controlled for (the raw gap is +22%).
+- **For a 150 m² apartment:** the typical estimate is off by about **EGP 2.55 million**, which is why the dashboard shows a range rather than a single number.
 
-## التدقيق: هل جمعنا الصغير يتفق مع السوق؟
-مقارنة 242 شقة من جمعنا (ديسمبر 2026) بالداتاسيت الكبير في نفس المناطق:
+## Audit: does my small crawl agree with the market?
+242 apartments from my own crawl (December 2026) against the large dataset in the same areas:
 
-| المنطقة | جمعنا | وسيط سعر المتر | الداتاسيت | وسيط سعر المتر | الفرق |
+| Area | My crawl | Median price per m² | Dataset | Median price per m² | Difference |
 |---|---|---|---|---|---|
-| الشيخ زايد | 106 | 36,000 | 658 | 60,987 | +69% |
-| 6 أكتوبر | 61 | 37,079 | 518 | 46,419 | +25% |
-| نيو كايرو | 33 | 57,143 | 2,100 | 58,494 | +2% |
-| مصر الجديدة | 17 | 40,134 | 25 | 40,714 | +1% |
-| مدينة نصر | 8 | 34,333 | 21 | 23,125 | -33% |
-| الشروق | 5 | 31,250 | 138 | 42,164 | +35% |
+| Sheikh Zayed | 106 | 36,000 | 658 | 60,987 | +69% |
+| 6 October | 61 | 37,079 | 518 | 46,419 | +25% |
+| New Cairo | 33 | 57,143 | 2,100 | 58,494 | +2% |
+| Heliopolis | 17 | 40,134 | 25 | 40,714 | +1% |
+| Nasr City | 8 | 34,333 | 21 | 23,125 | -33% |
+| Shorouk | 5 | 31,250 | 138 | 42,164 | +35% |
 
-- **نيو كايرو ومصر الجديدة متطابقين تقريبًا** (+2% و+1%)، وده أقوى دليل إن أرقامنا سليمة.
-- **الشيخ زايد فيها فرق كبير** (+69%) سببه طريقة تقسيم المناطق: جمعنا بيخلط شقق قديمة وكمبوندات تحت اسم "الشيخ زايد"، والداتاسيت بيفصل "Sheikh Zayed Compounds" كمنطقة لوحدها.
-- المناطق اللي فيها أعداد صغيرة عندنا (مدينة نصر 8، الشروق 5) فروقها مش دليل.
+- **New Cairo and Heliopolis agree almost exactly** (+2% and +1%), and that is the strongest evidence the numbers are sound.
+- **Sheikh Zayed differs a lot** (+69%) because of how areas are drawn: my crawl mixes older apartments and compounds under the single name "Sheikh Zayed", while the dataset keeps "Sheikh Zayed Compounds" as its own area.
+- Where my counts are small (Nasr City 8, Shorouk 5) the differences prove nothing.
 
-**فحص تالت مستقل (Bayut، يناير 2025):** 26,372 شقة بعد التنظيف، وسيط سعر المتر 51,912 جنيه ووسيط مساحة 150 م² — نفس مستوى نتايجنا (49,383 جنيه و154 م²) بفرق بسيط متوقع مع فرق سنة وموقع مختلف.
+**Third independent check (Bayut, January 2025):** 26,372 apartments after cleaning, a median price per m² of EGP 51,912 and a median size of 150 m², the same level as my results (EGP 49,383 and 154 m²), with a small difference that is expected given a different year and different coverage.
 
-## الملفات
+## Files
 ```
-data/clean_apartments.csv        البيانات النظيفة (6,937 صف)
-data/cleaning_log.json           خطوات التنظيف وأرقامها
-data/audit_remax_crawl.csv       جمعنا الصغير (242 صف) للمقارنة
-data/model_web.json              معاملات النموذج للداشبورد
-reports/report_ar.md             التقرير الكامل بالعربي
-reports/stats.json               كل الأرقام
-reports/audit_vs_crawl.json      أرقام مقارنة RE/MAX
-reports/audit_bayut_2025.json    أرقام مقارنة Bayut
-src/big_pipeline.py              التنظيف + التحليل + النموذج على الداتاسيت الكبير
-src/scrape_remax.py, scrape_details.py, dom.py   جمعنا الخاص (242 شقة)
-src/pipeline.py, calibrated.py   التحليل والنموذج المشترك
-src/audit.py, audit_bayut.py     التدقيق
-src/build_web.py, build_powerbi.py, write_report.py, make_mock.py
-charts/*.png                     الرسوم
-web/index.html, dashboard/       الداشبورد التفاعلي (جاهز لـ GitHub Pages)
-powerbi/                         ملفات الاستيراد + دليل البناء + شكل الداشبورد
-kaggle/waddahali/propertyfinder.csv  الداتاسيت الخام (72MB، مش مرفق في الريبو: نزّله بالأمر تحت)
+data/clean_apartments.csv        the clean data (6,937 rows)
+data/cleaning_log.json           cleaning steps and their row counts
+data/audit_remax_crawl.csv       my small crawl (242 rows) for the comparison
+data/model_web.json              model coefficients for the dashboard
+reports/report.md                the full report
+reports/stats.json               every number
+reports/audit_vs_crawl.json      RE/MAX comparison numbers
+reports/audit_bayut_2025.json    Bayut comparison numbers
+src/big_pipeline.py              cleaning + analysis + model on the large dataset
+src/scrape_remax.py, scrape_details.py, dom.py   my own crawl (242 apartments)
+src/pipeline.py, calibrated.py   shared analysis and model
+src/audit.py, audit_bayut.py     the audits
+src/build_web.py, build_powerbi.py, write_report.py, make_mock.py, make_charts.py
+charts/*.png                     the charts
+web/index.html, dashboard/       the interactive dashboard (ready for GitHub Pages)
+powerbi/                         import files + build guide + dashboard mock
+kaggle/waddahali/propertyfinder.csv  the raw dataset (72MB, not in the repo: download it with the command below)
 ```
 
-## التشغيل
+## Running it
 ```bash
-python3 src/big_pipeline.py    # تنظيف + تحليل + نموذج + رسوم على الداتاسيت الكبير
-python3 src/build_web.py       # توليد web/data.js
-python3 src/build_powerbi.py   # ملفات Power BI
+python3 src/big_pipeline.py    # cleaning + analysis + model + charts on the large dataset
+python3 src/build_web.py       # generates web/data.js
+python3 src/make_charts.py     # redraws charts/*.png from data/clean_apartments.csv
+python3 src/build_powerbi.py   # Power BI files
 python3 src/audit.py && python3 src/audit_bayut.py
 python3 src/write_report.py && python3 src/make_mock.py
 ```
-محتاج `pandas` + `matplotlib`. جمعنا الخاص (اختياري): `python3 src/scrape_remax.py 1 100` ثم `python3 src/scrape_details.py refs.txt`.
+Needs `pandas` and `matplotlib`. My own crawl (optional): `python3 src/scrape_remax.py 1 100` then `python3 src/scrape_details.py refs.txt`.
 
 ## Power BI
-`powerbi/eg_apartments_fact.csv` + `powerbi/eg_apartments_dim_area.csv` جاهزين للاستيراد كـ star schema. الدليل بالمقاييس (DAX) والرسوم العشرة في `powerbi/build_guide_ar.md`، وشكل الصفحة في `powerbi/dashboard_mock.png`.
+`powerbi/eg_apartments_fact.csv` and `powerbi/eg_apartments_dim_area.csv` import as a star schema. The guide with the measures (DAX) and the ten visuals is in `powerbi/build_guide.md`, and the target page looks like `powerbi/dashboard_mock.png`.
 
-## القيود
-1. **أسعار طلب مش صفقات.**
-2. **الترخيص CC BY-NC-SA 4.0** — غير تجاري، مع ذكر المصدر.
-3. **لقطة زمنية واحدة** (مارس 2026)؛ تواريخ الإعلانات موجودة لكن التحليل مش سلسلة زمنية.
-4. **المناطق غير متساوية**؛ المناطق اللي فيها أقل من 8 شقق مش داخلة في النموذج.
-5. **سعر المتر محسوب عندنا** (السعر ÷ المساحة)، وأي خطأ في المساحة بينتقل للسعر.
-6. **جمعنا الصغير مش عينة عشوائية**، فمقارنة التدقيق استرشادية.
-
----
-
-## English summary
-A market analysis of **6,937 for-sale apartments** in Greater Cairo built on the largest recent listing-level Egyptian dataset available (39,713 Property Finder Egypt listings, March 2026, Kaggle `waddahali/real-estate-listings`, CC BY-NC-SA 4.0), with a documented cleaning log, district/size/compound analysis, a calibrated price-per-m² model that is honestly barely better than the district median (23.3% vs 23.5% median error), a Power BI star schema and build guide, a single-page interactive dashboard, and two independent audits: our own 242-listing RE/MAX crawl (agrees within 1-2% in New Cairo and Heliopolis, diverges in Sheikh Zayed because of area labelling) and a 26,372-listing Bayut 2025 sample (median 51,912 vs our 49,383 EGP/m²).
+## Limitations
+1. **Asking prices, not transactions.**
+2. **Licence CC BY-NC-SA 4.0:** non-commercial, with attribution.
+3. **A single snapshot** (March 2026); listing dates exist, but the analysis is not a time series.
+4. **Areas are uneven**; areas with fewer than 8 apartments are not in the model.
+5. **Price per m² is computed here** (price ÷ size), so any error in size carries into the price.
+6. **My small crawl is not a random sample**, so the audit comparison is indicative.
