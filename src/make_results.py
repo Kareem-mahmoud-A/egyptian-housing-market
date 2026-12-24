@@ -79,6 +79,7 @@ html = f"""<!DOCTYPE html>
 </html>
 """
 open(os.path.join(BASE, "web/results.html"), "w", encoding="utf-8").write(html)
-open(os.path.join(BASE, "dashboard/results.html"), "w", encoding="utf-8").write(
-    html.replace('src="../charts/', 'src="charts/'))
+# both copies point at the one set of charts in charts/, so a regenerated chart
+# can never leave a stale duplicate behind in dashboard/
+open(os.path.join(BASE, "dashboard/results.html"), "w", encoding="utf-8").write(html)
 print("results.html", len(html))
